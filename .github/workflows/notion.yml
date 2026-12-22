@@ -70,7 +70,7 @@ jobs:
         if: always()
         run: |
           title="사이트 갱신에 문제가 있습니다"
-          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "app/github-actions" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
           if [ "${{ steps.read.outcome }}" != success ] && [ ! -f problem.md ]; then
             echo "갱신 프로그램이 실행되지 못했습니다. 사이트는 이전 상태로 유지됩니다." > problem.md
           fi
@@ -94,4 +94,4 @@ jobs:
           git add sync/last_check.txt
           git commit --quiet -m "예약 실행 유지"
           git push --quiet
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/notion.yml/enable" --silent
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/notion.yml/enable" --silent || true
