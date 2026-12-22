@@ -2,23 +2,25 @@
  "home": {
   "title": "Jeon Lab | Aging Research and Technology",
   "heading": "Laboratory of Aging Research and Technology",
-  "byline": "Prof. Okhee Jeon, Department of Biomedical Sciences, Korea University College of Medicine",
   "mission": "We aim to find and develop ways to remove the factors that induce cellular senescence, and to use them to treat age-related diseases.",
   "banner": "img/banner.jpg",
   "topics": [
    {
     "Title": "Senolytics",
     "Text": "Drugs that selectively remove senescent cells, with a focus on the MDM2-p53 interaction and osteoarthritis.",
+    "Description": "Drugs that remove senescent cells act on survival pathways that these cells overexpress, including the Bcl-2/Bcl-XL family, PI3K/AKT and ephrins. We found senolytic drugs that work through the MDM2-p53 interaction, and developed a treatment approach for osteoarthritis based on them.",
     "Image": "img/topic1.jpg"
    },
    {
     "Title": "Senescence Markers",
     "Text": "New markers of cellular senescence across different cells and tissues.",
+    "Description": "Senescence arises through many mechanisms, so current senolytics do not work on every senescent cell type or disease. We look for new markers of cellular senescence across different cells and tissues.",
     "Image": "img/topic2.jpg"
    },
    {
     "Title": "Healthspan Extension",
     "Text": "Biological and engineering methods to extend healthspan and treat age-related diseases.",
+    "Description": "We develop biological and engineering methods to extend healthspan and to treat age-related diseases.",
     "Image": "img/topic3.jpg"
    }
   ],
@@ -33,8 +35,7 @@
    "Room 613, Main Building\nKorea University College of Medicine\n73 Goryeodae-ro, Seongbuk-gu, Seoul 02841",
    "Email: ojeon@korea.ac.kr\nTel: 02-2286-1467"
   ],
-  "map": "https://www.google.com/maps/search/?api=1&query=73+Goryeodae-ro%2C+Seongbuk-gu%2C+Seoul",
-  "photos": []
+  "map": "https://www.google.com/maps/search/?api=1&query=73+Goryeodae-ro%2C+Seongbuk-gu%2C+Seoul"
  },
  "menu": [
   {
@@ -69,12 +70,7 @@
  ],
  "pages": {
   "Principal Investigator": {
-   "side": [
-    [
-     "img",
-     "img/pi.jpg"
-    ]
-   ],
+   "photo": "img/pi.jpg",
    "body": [
     [
      "h2",
@@ -83,10 +79,6 @@
     [
      "p",
      "**Associate Professor**\nDepartment of Biomedical Sciences\nKorea University College of Medicine"
-    ],
-    [
-     "p",
-     "Email: ojeon@korea.ac.kr\nTel: 02-2286-1467"
     ],
     [
      "link",
@@ -167,33 +159,9 @@
     ]
    ]
   },
-  "Members": {
-   "db": "members"
-  },
-  "Alumni": {
-   "side": [],
-   "body": [
-    [
-     "h3",
-     "Hyogyung Lee, M.S."
-    ],
-    [
-     "p",
-     "2020.09 – 2022.09\nExtracellular vesicles, nanoparticles"
-    ]
-   ],
-   "small": 1
-  },
   "Research": {
-   "body": [
-    [
-     "p",
-     "We aim to find and develop ways to remove the factors that induce cellular senescence, and to use them to treat age-related diseases."
-    ],
-    [
-     "h2",
-     "Background"
-    ],
+   "intro": "We aim to find and develop ways to remove the factors that induce cellular senescence, and to use them to treat age-related diseases.",
+   "background": [
     [
      "p",
      "Senescent cells build up in our tissues with age. They stop dividing but stay metabolically active, and they resist stresses such as telomere shortening, oxidative stress and tissue injury."
@@ -205,39 +173,9 @@
     [
      "img",
      "img/research_figure.jpg"
-    ],
-    [
-     "h2",
-     "Research Topics"
-    ],
-    [
-     "h3",
-     "Senolytics"
-    ],
-    [
-     "p",
-     "Drugs that remove senescent cells act on survival pathways that these cells overexpress, including the Bcl-2/Bcl-XL family, PI3K/AKT and ephrins. We found senolytic drugs that work through the MDM2-p53 interaction, and developed a treatment approach for osteoarthritis based on them."
-    ],
-    [
-     "h3",
-     "Senescence Markers"
-    ],
-    [
-     "p",
-     "Senescence arises through many mechanisms, so current senolytics do not work on every senescent cell type or disease. We look for new markers of cellular senescence across different cells and tissues."
-    ],
-    [
-     "h3",
-     "Healthspan Extension"
-    ],
-    [
-     "p",
-     "We develop biological and engineering methods to extend healthspan and to treat age-related diseases."
-    ],
-    [
-     "h2",
-     "Selected Work"
-    ],
+    ]
+   ],
+   "selected": [
     [
      "li",
      "Local clearance of senescent cells attenuates the development of post-traumatic osteoarthritis and creates a pro-regenerative environment. *Nature Medicine*, 2017",
@@ -266,88 +204,6 @@
      "link",
      "Google Scholar profile",
      "https://scholar.google.com/citations?hl=en&user=aPPmImYAAAAJ"
-    ]
-   ],
-   "db": "publications"
-  },
-  "Patents": {
-   "body": [
-    [
-     "h2",
-     "2019"
-    ],
-    [
-     "patent",
-     "Therapy for removing senescent cells and treating senescence-associated diseases using an MDM2 inhibitor",
-     "Laberge RM, Campisi J, Davalos A, Demaria M, David N, Vasserot AP, Kirkland LJ, Tchkonia T, Elisseeff JH, Kim C, Jeon OH, Zhu Y",
-     "US Patent Application 16508119"
-    ],
-    [
-     "h2",
-     "2018"
-    ],
-    [
-     "patent",
-     "Treatment of joint pain",
-     "David N, Davalos A, Laberge RM, Campisi J, Demaria M, Vasserot AP, Kim C, Jeon OH, Elisseeff JH, Kirkland JL, Tchkonia T, Zhu Y",
-     "US Patent 10130628"
-    ],
-    [
-     "patent",
-     "Treatment for osteoarthritis by intra-articular administration of a cis-imidazoline",
-     "Laberge RM, Campisi J, Davalos A, Demaria M, David N, Vasserot AP, Baker DJ, Childs GB, Kirkland LJ, Tchkonia T, Deursen JV, Zhu Y, Elisseeff JH, Kim C, Jeon OH, Zhu Y",
-     "US Patent 9855266"
-    ],
-    [
-     "patent",
-     "Treatment for osteoarthritis in a joint by administering a means for inhibiting MDM2",
-     "Laberge RM, Campisi J, Davalos A, Demaria M, David N, Vasserot AP, Kirkland LJ, Tchkonia T, Deursen JV, Elisseeff JH, Kim C, Jeon OH, Zhu Y",
-     "US Patent 9993472"
-    ],
-    [
-     "h2",
-     "2017"
-    ],
-    [
-     "patent",
-     "Unit dose of a cis-imidazoline for treating an osteoarthritic joint by removing senescent cells",
-     "Laberge RM, Campisi J, Davalos A, Demaria M, David N, Vasserot AP, Kirkland LJ, Tchkonia T, Zhu Y, Elisseeff JH, Kim C, Jeon OH",
-     "US Patent 9849128"
-    ]
-   ]
-  },
-  "News": {
-   "db": "news"
-  },
-  "Gallery": {
-   "db": "gallery"
-  },
-  "Contact": {
-   "body": [
-    [
-     "h2",
-     "Address"
-    ],
-    [
-     "p",
-     "Room 613, Main Building, Korea University College of Medicine\n73 Goryeodae-ro, Seongbuk-gu, Seoul 02841, Republic of Korea"
-    ],
-    [
-     "p",
-     "02841 서울특별시 성북구 고려대로 73 (안암동 5가)\n고려대학교 의과대학 본관 613호"
-    ],
-    [
-     "link",
-     "Open in Google Maps",
-     "https://www.google.com/maps/search/?api=1&query=73+Goryeodae-ro%2C+Seongbuk-gu%2C+Seoul"
-    ],
-    [
-     "h2",
-     "Contact"
-    ],
-    [
-     "p",
-     "Prof. Okhee Jeon\nEmail: ojeon@korea.ac.kr\nTel: 02-2286-1467"
     ]
    ]
   }
@@ -428,7 +284,7 @@
  ],
  "publications": [
   {
-   "No": 38,
+   "No": "38",
    "Type": "Article",
    "Year": "2026",
    "Title": "Integrated proteomics–driven discovery of synovial fluid biomarkers reflecting structural damage and pain in knee osteoarthritis",
@@ -437,10 +293,11 @@
    "Citation": "2026",
    "Link": "https://doi.org/10.1038/s41598-026-63579-9",
    "Order": 34,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 37,
+   "No": "37",
    "Type": "Article",
    "Year": "2026",
    "Title": "Plasma Extracellular Vesicles-Derived Complement Proteins as Biomarkers of Sarcopenia Progression in Longitudinal Cohorts",
@@ -449,10 +306,11 @@
    "Citation": "2026; 17(4): e70350",
    "Link": "https://doi.org/10.1002/jcsm.70350",
    "Order": 33,
-   "Selected": true
+   "Selected": true,
+   "Figure": ""
   },
   {
-   "No": 36,
+   "No": "36",
    "Type": "Article",
    "Year": "2026",
    "Title": "Transcriptional Profiling at Single-Cell Resolution Reveals Diversity and Regulatory Networks of Primary and Secondary Senescent Cells",
@@ -461,10 +319,11 @@
    "Citation": "2026; 25(5): e70540",
    "Link": "https://doi.org/10.1111/acel.70540",
    "Order": 32,
-   "Selected": true
+   "Selected": true,
+   "Figure": ""
   },
   {
-   "No": 35,
+   "No": "35",
    "Type": "Article",
    "Year": "2026",
    "Title": "Distinct Proteomic Signatures Driving Progression of Sarcopenia: A Longitudinal Multicohort Study",
@@ -473,10 +332,11 @@
    "Citation": "2026; 17(2): e70240",
    "Link": "https://doi.org/10.1002/jcsm.70240",
    "Order": 31,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 34,
+   "No": "34",
    "Type": "Review",
    "Year": "2026",
    "Title": "Sarcopenia: From Global Consensus to Korean Implementation - A Narrative Review and Standpoint",
@@ -485,10 +345,11 @@
    "Citation": "2026; 30(1): 3-17",
    "Link": "https://doi.org/10.4235/agmr.25.0182",
    "Order": 30,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 33,
+   "No": "33",
    "Type": "Article",
    "Year": "2025",
    "Title": "Plasma biomarkers for monitoring muscle function and physical performance decline in older adults: A 2-year longitudinal study",
@@ -497,10 +358,11 @@
    "Citation": "2025; 29(8): 100607",
    "Link": "https://doi.org/10.1016/j.jnha.2025.100607",
    "Order": 29,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 32,
+   "No": "32",
    "Type": "Article",
    "Year": "2025",
    "Title": "Molecularly imprinted polymer-based electrochemical sensor for IL-6 detection with senescence cell models",
@@ -509,10 +371,11 @@
    "Citation": "2025; 439: 137805",
    "Link": "https://doi.org/10.1016/j.snb.2025.137805",
    "Order": 28,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 31,
+   "No": "31",
    "Type": "Article",
    "Year": "2025",
    "Title": "Propagation of senescent phenotypes by extracellular HMGB1 is dependent on its redox state",
@@ -521,10 +384,11 @@
    "Citation": "2025; 168: 156259",
    "Link": "https://doi.org/10.1016/j.metabol.2025.156259",
    "Order": 27,
-   "Selected": true
+   "Selected": true,
+   "Figure": ""
   },
   {
-   "No": 30,
+   "No": "30",
    "Type": "Article",
    "Year": "2025",
    "Title": "Plasma Extracellular Vesicles Biomarkers Linked to Lower Muscle Mass, Function and Physical Performance in Sarcopenia",
@@ -533,10 +397,11 @@
    "Citation": "2025; 16(2): e13784",
    "Link": "https://doi.org/10.1002/jcsm.13784",
    "Order": 26,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 29,
+   "No": "29",
    "Type": "Article",
    "Year": "2024",
    "Title": "Exposure to ambient air pollution mixture and senescence-associated secretory phenotype proteins among middle-aged and older women",
@@ -545,10 +410,11 @@
    "Citation": "2024; 260: 119642",
    "Link": "https://doi.org/10.1016/j.envres.2024.119642",
    "Order": 25,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 28,
+   "No": "28",
    "Type": "Review",
    "Year": "2024",
    "Title": "The connection between aging, cellular senescence and gut microbiome alterations: A comprehensive review",
@@ -557,10 +423,11 @@
    "Citation": "2024; 23(10): e14315",
    "Link": "https://doi.org/10.1111/acel.14315",
    "Order": 24,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 27,
+   "No": "27",
    "Type": "Article",
    "Year": "2023",
    "Title": "Association of senescence-associated secretory phenotype proteins with ovarian reserve among middle-aged/older women",
@@ -569,10 +436,11 @@
    "Citation": "2023; 30(10): 1053-1057",
    "Link": "https://doi.org/10.1097/GME.0000000000002238",
    "Order": 23,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 26,
+   "No": "26",
    "Type": "Guideline",
    "Year": "2023",
    "Title": "Korean Working Group on Sarcopenia Guideline: Expert Consensus on Sarcopenia Screening and Diagnosis by the Korean Society of Sarcopenia, the Korean Society for Bone and Mineral Research, and the Korean Geriatrics Society",
@@ -581,10 +449,11 @@
    "Citation": "2023; 27(1): 9-21",
    "Link": "https://doi.org/10.4235/agmr.23.0009",
    "Order": 22,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 25,
+   "No": "25",
    "Type": "Review",
    "Year": "2023",
    "Title": "Mesenchymal Stem Cells for Enhanced Healing of the Medial Collateral Ligament of the Knee Joint",
@@ -593,10 +462,11 @@
    "Citation": "2023; 59(4): 725",
    "Link": "https://doi.org/10.3390/medicina59040725",
    "Order": 21,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 24,
+   "No": "24",
    "Type": "Article",
    "Year": "2023",
    "Title": "Senolytic treatment reduces oxidative protein stress in an aging male murine model of post-traumatic osteoarthritis",
@@ -605,10 +475,11 @@
    "Citation": "2023; 22(11): e13979",
    "Link": "https://doi.org/10.1111/acel.13979",
    "Order": 20,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 23,
+   "No": "23",
    "Type": "Award notice",
    "Year": "2023",
    "Title": "Rosalind Franklin Society Proudly Announces the 2022 Award Recipient for Rejuvenation Research",
@@ -617,10 +488,11 @@
    "Citation": "2023; 26(4): 125",
    "Link": "https://doi.org/10.1089/rej.2023.29008.rfs2022",
    "Order": 19,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 22,
+   "No": "22",
    "Type": "Review",
    "Year": "2022",
    "Title": "Anatomy, Biomechanics, and Reconstruction of the Anterolateral Ligament of the Knee Joint",
@@ -629,10 +501,11 @@
    "Citation": "2022; 58(6): 786",
    "Link": "https://doi.org/10.3390/medicina58060786",
    "Order": 18,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 21,
+   "No": "21",
    "Type": "Review",
    "Year": "2022",
    "Title": "Anatomy of the anterolateral ligament of the knee joint",
@@ -641,10 +514,11 @@
    "Citation": "2022; 10(21): 7215-7223",
    "Link": "https://doi.org/10.12998/wjcc.v10.i21.7215",
    "Order": 17,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 20,
+   "No": "20",
    "Type": "Article",
    "Year": "2022",
    "Title": "Dapagliflozin attenuates diabetes-induced diastolic dysfunction and cardiac fibrosis by regulating SGK1 signaling",
@@ -653,10 +527,11 @@
    "Citation": "2022; 20(1): 309",
    "Link": "https://doi.org/10.1186/s12916-022-02485-z",
    "Order": 16,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 19,
+   "No": "19",
    "Type": "Article",
    "Year": "2022",
    "Title": "Nanoscale biophysical properties of small extracellular vesicles from senescent cells using atomic force microscopy, surface potential microscopy, and Raman spectroscopy",
@@ -665,10 +540,11 @@
    "Citation": "2022; 7(12): 1488-1500",
    "Link": "https://doi.org/10.1039/d2nh00220e",
    "Order": 15,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 18,
+   "No": "18",
    "Type": "Article",
    "Year": "2022",
    "Title": "Senolytic drugs relieve pain by reducing peripheral nociceptive signaling without modifying joint tissue damage in spontaneous osteoarthritis",
@@ -677,10 +553,11 @@
    "Citation": "2022; 14(15): 6006-6027",
    "Link": "https://doi.org/10.18632/aging.204204",
    "Order": 14,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 17,
+   "No": "17",
    "Type": "Article",
    "Year": "2022",
    "Title": "Plasma Proteomic Signature of Cellular Senescence and Markers of Biological Aging Among Postmenopausal Women",
@@ -689,10 +566,11 @@
    "Citation": "2022; 25(3): 141-148",
    "Link": "https://doi.org/10.1089/rej.2022.0024",
    "Order": 13,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 16,
+   "No": "16",
    "Type": "Article",
    "Year": "2022",
    "Title": "Systemic induction of senescence in young mice after single heterochronic blood exchange",
@@ -701,10 +579,11 @@
    "Citation": "2022; 4(8): 995-1006",
    "Link": "https://doi.org/10.1038/s42255-022-00609-6",
    "Order": 12,
-   "Selected": true
+   "Selected": true,
+   "Figure": ""
   },
   {
-   "No": 15,
+   "No": "15",
    "Type": "Review",
    "Year": "2021",
    "Title": "Mesenchymal stem cells for enhancing biological healing after meniscal injuries",
@@ -713,10 +592,11 @@
    "Citation": "2021; 13(8): 1005-1029",
    "Link": "https://doi.org/10.4252/wjsc.v13.i8.1005",
    "Order": 11,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 14,
+   "No": "14",
    "Type": "Article",
    "Year": "2021",
    "Title": "Plasma dilution improves cognition and attenuates neuroinflammation in old mice",
@@ -725,10 +605,11 @@
    "Citation": "2021; 43(1): 1-18",
    "Link": "https://doi.org/10.1007/s11357-020-00297-8",
    "Order": 10,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 13,
+   "No": "13",
    "Type": "Article",
    "Year": "2021",
    "Title": "Sequential dual-drug delivery of BMP-2 and alendronate from hydroxyapatite-collagen scaffolds for enhanced bone regeneration",
@@ -737,10 +618,11 @@
    "Citation": "2021; 11(1): 746",
    "Link": "https://doi.org/10.1038/s41598-020-80608-3",
    "Order": 9,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 12,
+   "No": "12",
    "Type": "Article",
    "Year": "2021",
    "Title": "The Senolytic Drug JQ1 Removes Senescent Cells via Ferroptosis",
@@ -749,10 +631,11 @@
    "Citation": "2021; 18(5): 841-850",
    "Link": "https://doi.org/10.1007/s13770-021-00346-z",
    "Order": 8,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 11,
+   "No": "11",
    "Type": "Article",
    "Year": "2020",
    "Title": "Anti-Inflammatory Effect for Atherosclerosis Progression by Sodium-Glucose Cotransporter 2 (SGLT-2) Inhibitor in a Normoglycemic Rabbit Model",
@@ -761,10 +644,11 @@
    "Citation": "2020; 50(5): 443-457",
    "Link": "https://doi.org/10.4070/kcj.2019.0296",
    "Order": 7,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 10,
+   "No": "10",
    "Type": "Article",
    "Year": "2020",
    "Title": "A proteomic atlas of senescence-associated secretomes for aging biomarker development",
@@ -773,10 +657,11 @@
    "Citation": "2020; 18(1): e3000599",
    "Link": "https://doi.org/10.1371/journal.pbio.3000599",
    "Order": 6,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 9,
+   "No": "9",
    "Type": "Review",
    "Year": "2020",
    "Title": "Extracellular RNA: Emerging roles in cancer cell communication and biomarkers",
@@ -785,10 +670,11 @@
    "Citation": "2020; 495: 33-40",
    "Link": "https://doi.org/10.1016/j.canlet.2020.09.002",
    "Order": 5,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 8,
+   "No": "8",
    "Type": "Article",
    "Year": "2020",
    "Title": "IL-17 and immunologically induced senescence regulate response to injury in osteoarthritis",
@@ -797,10 +683,11 @@
    "Citation": "2020; 130(10): 5493-5507",
    "Link": "https://doi.org/10.1172/JCI134091",
    "Order": 4,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 7,
+   "No": "7",
    "Type": "Article",
    "Year": "2019",
    "Title": "Senescence cell-associated extracellular vesicles serve as osteoarthritis disease and therapeutic markers",
@@ -809,10 +696,11 @@
    "Citation": "2019; 4(7): e125019",
    "Link": "https://doi.org/10.1172/jci.insight.125019",
    "Order": 3,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 6,
+   "No": "6",
    "Type": "Review",
    "Year": "2018",
    "Title": "Senescent cells and osteoarthritis: a painful connection",
@@ -821,10 +709,11 @@
    "Citation": "2018; 128(4): 1229-1237",
    "Link": "https://doi.org/10.1172/JCI95147",
    "Order": 2,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   },
   {
-   "No": 5,
+   "No": "5",
    "Type": "Article",
    "Year": "2017",
    "Title": "Local clearance of senescent cells attenuates the development of post-traumatic osteoarthritis and creates a pro-regenerative environment",
@@ -833,7 +722,8 @@
    "Citation": "2017; 23(6): 775-781",
    "Link": "https://doi.org/10.1038/nm.4324",
    "Order": 1,
-   "Selected": false
+   "Selected": false,
+   "Figure": ""
   }
  ],
  "news": [
@@ -842,114 +732,148 @@
    "Category": "Media",
    "Title": "전옥희 고려대의대 교수, 노화생물학의 치료 혁신과 전환 소개",
    "Source": "뉴스1",
-   "Link": "https://www.news1.kr/bio/welfare-medical/5981551"
+   "Link": "https://www.news1.kr/bio/welfare-medical/5981551",
+   "Image": ""
   },
   {
    "Date": "2025-04-21",
    "Category": "Media",
    "Title": "세포 노화를 확산시키는 HMGB1 규명 새로운 노화 제어 전략 밝혀",
    "Source": "머니투데이",
-   "Link": "https://www.mt.co.kr/thebio/2025/04/21/2025042110262136463"
+   "Link": "https://www.mt.co.kr/thebio/2025/04/21/2025042110262136463",
+   "Image": ""
   },
   {
    "Date": "2023-08-07",
    "Category": "Award",
    "Title": "전옥희 교수, 로잘린드 플랭클린 소사이어티 어워드 선정",
    "Source": "monews.co.kr",
-   "Link": "http://www.monews.co.kr/news/articleView.html?idxno=325651"
+   "Link": "http://www.monews.co.kr/news/articleView.html?idxno=325651",
+   "Image": ""
   },
   {
    "Date": "2022-09-29",
    "Category": "Media",
    "Title": "늙은 세포 유래 '엑소좀' 노화 바이오마커로 주목",
    "Source": "메디칼타임즈",
-   "Link": "https://www.medicaltimes.com/Main/News/NewsView.html?ID=1149708"
+   "Link": "https://www.medicaltimes.com/Main/News/NewsView.html?ID=1149708",
+   "Image": ""
   },
   {
    "Date": "2022-08-04",
    "Category": "Media",
    "Title": "고려대의대 전옥희 교수팀, 노화 유발 유전인자 규명",
    "Source": "newsmp.com",
-   "Link": "http://www.newsmp.com/news/articleView.html?idxno=225543"
+   "Link": "http://www.newsmp.com/news/articleView.html?idxno=225543",
+   "Image": ""
   },
   {
    "Date": "",
    "Category": "Award",
    "Title": "고려대 안암병원 장기모 교수, 의과대학 전옥희 교수 연구팀 대한슬관절학회 Best Oral Presentation Award 수상",
    "Source": "",
-   "Link": ""
+   "Link": "",
+   "Image": ""
   }
  ],
  "gallery": [
   {
    "Caption": "Photo 01",
    "Photo": "img/photo01.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 02",
    "Photo": "img/photo02.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 03",
    "Photo": "img/photo03.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 04",
    "Photo": "img/photo04.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 05",
    "Photo": "img/photo05.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 06",
    "Photo": "img/photo06.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 07",
    "Photo": "img/photo07.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 08",
    "Photo": "img/photo08.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 12",
    "Photo": "img/photo12.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 14",
    "Photo": "img/photo14.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 15",
    "Photo": "img/photo15.jpg",
-   "GalleryOnly": false
+   "Date": "",
+   "GalleryOnly": false,
+   "Home": false
   },
   {
    "Caption": "Photo 10",
    "Photo": "img/photo10.jpg",
-   "GalleryOnly": true
+   "Date": "",
+   "GalleryOnly": true,
+   "Home": false
   },
   {
    "Caption": "Photo 13",
    "Photo": "img/photo13.jpg",
-   "GalleryOnly": true
+   "Date": "",
+   "GalleryOnly": true,
+   "Home": false
   },
   {
    "Caption": "Photo 16",
    "Photo": "img/photo16.jpg",
-   "GalleryOnly": true
+   "Date": "",
+   "GalleryOnly": true,
+   "Home": false
   }
  ],
  "banners": {
@@ -982,5 +906,46 @@
   "phone": "02-2286-1467",
   "email": "ojeon@korea.ac.kr",
   "photo": ""
- }
+ },
+ "alumni": [
+  {
+   "Name": "Hyogyung Lee, M.S.",
+   "Period": "2020.09 – 2022.09",
+   "Field": "Extracellular vesicles, nanoparticles",
+   "Now": ""
+  }
+ ],
+ "patents": [
+  {
+   "Year": "2019",
+   "Title": "Therapy for removing senescent cells and treating senescence-associated diseases using an MDM2 inhibitor",
+   "Inventors": "Laberge RM, Campisi J, Davalos A, Demaria M, David N, Vasserot AP, Kirkland LJ, Tchkonia T, Elisseeff JH, Kim C, Jeon OH, Zhu Y",
+   "Number": "US Patent Application 16508119"
+  },
+  {
+   "Year": "2018",
+   "Title": "Treatment of joint pain",
+   "Inventors": "David N, Davalos A, Laberge RM, Campisi J, Demaria M, Vasserot AP, Kim C, Jeon OH, Elisseeff JH, Kirkland JL, Tchkonia T, Zhu Y",
+   "Number": "US Patent 10130628"
+  },
+  {
+   "Year": "2018",
+   "Title": "Treatment for osteoarthritis in a joint by administering a means for inhibiting MDM2",
+   "Inventors": "Laberge RM, Campisi J, Davalos A, Demaria M, David N, Vasserot AP, Kirkland LJ, Tchkonia T, Deursen JV, Elisseeff JH, Kim C, Jeon OH, Zhu Y",
+   "Number": "US Patent 9993472"
+  },
+  {
+   "Year": "2018",
+   "Title": "Treatment for osteoarthritis by intra-articular administration of a cis-imidazoline",
+   "Inventors": "Laberge RM, Campisi J, Davalos A, Demaria M, David N, Vasserot AP, Baker DJ, Childs GB, Kirkland LJ, Tchkonia T, Deursen JV, Zhu Y, Elisseeff JH, Kim C, Jeon OH, Zhu Y",
+   "Number": "US Patent 9855266"
+  },
+  {
+   "Year": "2017",
+   "Title": "Unit dose of a cis-imidazoline for treating an osteoarthritic joint by removing senescent cells",
+   "Inventors": "Laberge RM, Campisi J, Davalos A, Demaria M, David N, Vasserot AP, Kirkland LJ, Tchkonia T, Zhu Y, Elisseeff JH, Kim C, Jeon OH",
+   "Number": "US Patent 9849128"
+  }
+ ],
+ "details": []
 }

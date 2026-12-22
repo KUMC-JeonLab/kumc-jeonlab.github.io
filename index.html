@@ -265,7 +265,7 @@ const block=b=>({
 const start=d=>{
  // Gallery only 사진은 Gallery의 맨 뒤에만 두고, 홈에는 쓰지 않는다
  d.gallery.sort((a,b)=>!!a.GalleryOnly-!!b.GalleryOnly);
- const homePhotos=d.home.photos.map(c=>d.gallery.findIndex(g=>g.Caption===c)).filter(i=>i>=0&&!d.gallery[i].GalleryOnly);
+ const homePhotos=d.gallery.map((g,i)=>g.Home&&!g.GalleryOnly?i:-1).filter(i=>i>=0);
  const H=d.home,name=H.title.split(' | ')[0],[n1,...n2]=name.split(' '),S=H.sections;
  const lab=H.heading.replace(/ and /g,' & ');
  const of=t=>d.menu.find(m=>m.pages.includes(t));
@@ -290,24 +290,25 @@ const start=d=>{
  <section>${sec(S[2])}<div class="two"><div>${slider('photos',(homePhotos.length?homePhotos.map(i=>shot(d.gallery[i],i)):Array(4).fill(`<div class="card">${slot('activity_photo','fig')}<div class="txt"><h3>사진 제목 필요</h3></div></div>`)).join(''))}</div><div class="news">${d.news.slice(0,4).map(newsItem).join('')}</div></div></section></div>`;
 
  const V={
-  'Principal Investigator':P=>{const [nm,role,ct,link,...rest]=P.body,[r,...aff]=role[1].replace(/\*\*/g,'').split('\n');
-   return `<div class="pi">${pic(P.side[0][1],'person','',nm[1])}<div><h2 class="big">${esc(nm[1])}</h2><div class="vb">${esc(r)}</div><p>${esc(aff.join('\n'))}\n${esc(d.contact.address)}</p><p style="margin-top:8px"><a class="link" href="${url(link[2])}">${esc(link[1])}</a></p><a class="btn" href="#contact">Contact Information</a></div></div>${rest.map(b=>block(b[0]==='h3'?['h2',b[1]]:b)).join('')}`},
+  'Principal Investigator':P=>{const [nm,role,link,...rest]=P.body,[r,...aff]=role[1].replace(/\*\*/g,'').split('\n');
+   return `<div class="pi">${pic(P.photo,'person','',nm[1])}<div><h2 class="big">${esc(nm[1])}</h2><div class="vb">${esc(r)}</div><p>${esc(aff.join('\n'))}\n${esc(d.contact.address)}</p><p style="margin-top:8px"><a class="link" href="${url(link[2])}">${esc(link[1])}</a></p><a class="btn" href="#contact">Contact Information</a></div></div>${rest.map(b=>block(b[0]==='h3'?['h2',b[1]]:b)).join('')}`},
   'Members':()=>[...groups(d.members,'Group')].map(([g,a])=>`<div class="grp">${sec(g+(a.length>1?'s':''))}<div class="mem">${a.map(m=>`<article>${pic(m.Photo,'person','',m.Name)}<div><h3>${esc(m.Name)}</h3><div class="vb">${esc(m.Position)} (${esc(m.Period)})</div><h4>Research Field</h4>${box(esc(m.Field))}<h4>Contact</h4><b style="font-weight:600">Email</b> ${esc(m.Email)}</div></article>`).join('')}</div></div>`).join(''),
-  'Alumni':P=>{const [n,t]=P.body,[per,...f]=t[1].split('\n');return `<div class="grp">${sec('Alumni')}<div class="mem"><article class="nophoto"><div><h3>${esc(n[1])}</h3><div class="vb">${esc(per)}</div><h4>Research Field</h4>${box(esc(f.join(', ')))}<h4>Current Position</h4>${need('현재 소속 필요')}</div></article></div></div>`},
-  'Research':P=>{const B=P.body,at=t=>B.findIndex(b=>b[0]==='h2'&&b[1]===t),bg=B.slice(at('Background')+1,at('Research Topics')),tp=B.slice(at('Research Topics')+1,at('Selected Work')),sw=B.slice(at('Selected Work')+1);
-   const frame=(t,a)=>`<div class="frame"><h3>${esc(t)}</h3>${a.map(b=>b[0]==='img'?`<img src="${esc(b[1])}" alt="">`:`<p>${rich(b[1])}</p>`).join('')}</div>`;
-   const parts=[];tp.forEach(b=>b[0]==='h3'?parts.push([b[1],[]]):parts.at(-1)[1].push(b));
-   const mini=`<div class="frame mini"><h3>세부 주제 제목</h3>${slot('research_figure')}<div class="pair"><div><b>Main research</b>내용 필요</div><div><b>Key technologies</b>내용 필요</div></div></div>`;
-   return `<div class="grp">${sec('Research')}<div class="tri">${H.topics.map(t=>`<div><img src="${esc(t.Image)}" alt=""><b>${esc(t.Title)}</b></div>`).join('')}</div></div><div class="grp">${sec('Background')}${frame(H.mission,bg)}</div>${parts.map(([t,a],i)=>`<div class="grp">${sec(`${i+1}. ${t}`)}${frame(H.topics[i]?.Text||t,a)}<div class="duo">${mini+mini}</div></div>`).join('')}<div class="grp">${sec('Selected Work')}<div class="list">${sw.map(block).join('')}</div></div>`},
+  'Alumni':()=>`<div class="grp">${sec('Alumni')}<div class="mem">${d.alumni.map(m=>`<article class="nophoto"><div><h3>${esc(m.Name)}</h3><div class="vb">${esc(m.Period)}</div><h4>Research Field</h4>${box(esc(m.Field))}<h4>Current Position</h4>${m.Now?box(esc(m.Now)):need('현재 소속 필요')}</div></article>`).join('')}</div></div>`,
+  'Research':P=>{const frame=(t,a)=>`<div class="frame"><h3>${esc(t)}</h3>${a.map(b=>b[0]==='img'?`<img src="${esc(b[1])}" alt="">`:`<p>${rich(b[1])}</p>`).join('')}</div>`;
+   const mini=x=>`<div class="frame mini"><h3>${esc(x.Title)}</h3>${pic(x.Figure,'research_figure')}<div class="pair"><div><b>Main research</b>${esc(x.Main)}</div><div><b>Key technologies</b>${esc(x.Key)}</div></div></div>`;
+   const empty={Title:'세부 주제 제목',Main:'내용 필요',Key:'내용 필요'};
+   const part=(t,i)=>{const own=d.details.filter(x=>x.Topic===t.Title);return `<div class="grp">${sec(`${i+1}. ${t.Title}`)}${frame(t.Text,t.Description.split('\n').filter(Boolean).map(p=>['p',p]))}<div class="duo">${(own.length?own:[empty,empty]).map(mini).join('')}</div></div>`};
+   return `<div class="grp">${sec('Research')}<div class="tri">${H.topics.map(t=>`<div><img src="${esc(t.Image)}" alt=""><b>${esc(t.Title)}</b></div>`).join('')}</div></div><div class="grp">${sec('Background')}${frame(P.intro,P.background)}</div>${H.topics.map(part).join('')}${P.selected.length?`<div class="grp">${sec('Selected Work')}<div class="list">${P.selected.map(block).join('')}</div></div>`:''}`},
   'Publications':P=>{const y=[...groups(d.publications,'Year')],pick=d.publications.filter(p=>p.Selected);
    return `<a class="btn half" href="${url(P.body[0][2])}">${esc(P.body[0][1])}</a>`+(pick.length?`<div class="grp">${sec('Selected Publications')}<div class="pick">${pick.map(pubCard).join('')}</div></div>`:'')+`<div class="grp">${sec('Publications by Year')}<div class="years"><button type="button" class="on" aria-pressed="true">All</button>${y.map(([k])=>`<button type="button" aria-pressed="false">${esc(k)}</button>`).join('')}</div></div>`+y.map(([k,a])=>`<div class="grp year" data-y="${esc(k)}"><h2 class="big">${esc(k)}</h2>${a.map(p=>`<article class="pub">${pic(p.Figure,'paper_figure')}<div><h3>${p.Order}. ${esc(p.Title)}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}${p.Type&&p.Type!=='Article'?` (${esc(p.Type)})`:''}${url(p.Link)?` <a class="link" href="${url(p.Link)}">Link</a>`:''}</p></div></article>`).join('')}</div>`).join('')},
+  'Patents':()=>[...groups(d.patents,'Year')].map(([y,a])=>block(['h2',y])+a.map(p=>block(['patent',p.Title,p.Inventors,p.Number])).join('')).join(''),
   'News':()=>`<div class="six">${d.news.map(n=>{const u=url(n.Link),t=u?'a':'div';return `<${t} class="card"${u?` href="${u}"`:''}>${pic(n.Image,'news_photo')}<div><h3>${esc(n.Title)}</h3><small>${esc(n.Source||n.Category)}</small><small>${esc(n.Date.replace(/-/g,'/')||'날짜 필요')}</small></div></${t}>`}).join('')}</div>`,
   'Gallery':()=>`<div class="six">${d.gallery.map((g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','',g.Caption)}<div><h3>${esc(g.Caption)}</h3><small>${esc(g.Date||'설명, 날짜 필요')}</small></div></a>`).join('')}</div>`,
   'Contact':()=>{const c=d.contact;return `<h2 class="big">${esc(c.name)}</h2><div class="vb">${esc(c.role)}</div><div class="con"><div><p>${esc(c.address)}\n${esc(c.korean)}</p>${box(`<b>PHONE</b> ${esc(c.phone)}`,'tel')}${box(`<b>E-MAIL</b> ${esc(c.email)}`,'mail')}</div><a class="map" href="${url(H.map)}">${slot('map')}</a></div>${pic(c.photo,'building','wide')}`},
  };
  const sub=t=>{const P=d.pages[t]||{},m=of(t),b=d.banners[m.label];
   return `<div class="sub"><div><small>Korea University</small><b>${esc(m.label)}</b><strong>${esc(name)}</strong><em>${amp(lab)}</em><p>${esc(b.text)}</p></div>${pic(b.photo,b.need)}</div>
-  <div class="wrap page"><h1>${esc(t)}</h1><p class="crumb">${esc(m.label===t?'Home':m.label)} &gt; ${esc(t)}</p>${V[t]?V[t](P):(P.body||[]).map(block).join('')}</div>`};
+  <div class="wrap page"><h1>${esc(t)}</h1><p class="crumb">${esc(m.label===t?'Home':m.label)} &gt; ${esc(t)}</p>${V[t](P)}</div>`};
  const post=i=>{const g=d.gallery[i];return `<div class="wrap"><article class="post"><h1>${esc(g.Caption)}</h1><small>Date: ${esc(g.Date||'날짜 필요')}</small><img src="${esc(g.Photo)}" alt="${esc(g.Caption)}"><a class="link back" href="#gallery">Gallery</a></article></div>`};
 
  const dots=()=>$$('.dots').forEach(o=>{const r=$('#'+o.dataset.for);let n=0;
