@@ -1,0 +1,97 @@
+name: 사이트 갱신
+
+# 한 시간마다 Notion에서 "공개"를 켠 내용을 읽어 사이트에 반영한다.
+# 바로 반영하려면 GitHub의 Actions 화면에서 Run workflow를 누른다.
+# 오래 써도 고장 나지 않도록 외부 action을 쓰지 않는다.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+  actions: write
+
+concurrency: notion
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 저장소 받기
+        run: |
+          git clone --quiet --depth 1 "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Notion에서 읽기
+        id: read
+        continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "아직 NOTION_TOKEN이 없어 내용을 바꾸지 않았습니다." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 -m venv /tmp/py
+          /tmp/py/bin/pip install --quiet pillow || echo "사진 처리 도구를 설치하지 못했습니다."
+          /tmp/py/bin/pip install --quiet pillow-heif || echo "HEIC 사진 도구를 설치하지 못했습니다."
+          /tmp/py/bin/python sync/notion_sync.py
+
+      - name: 바뀐 내용 저장
+        if: steps.read.outcome == 'success'
+        run: |
+          git add data.json img sync
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Notion 내용 반영"
+          git pull --quiet --rebase && git push --quiet
+
+      # 이 실행이 올린 commit은 사이트를 자동으로 다시 만들지 않으므로 직접 요청한다.
+      # 이전에 만들기가 실패했어도 여기서 다시 요청하게 된다.
+      - name: 사이트 다시 만들기
+        run: |
+          live=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq 'select(.status != "errored") | .commit' || true)
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$live" != "$(git rev-parse HEAD)" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+            echo "사이트를 다시 만들었습니다. 1~2분 뒤에 보입니다." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "바뀐 내용이 없습니다." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # 문제가 생기면 Issues에 한 번만 알리고, 해결되면 자동으로 닫는다. 사이트는 그동안 이전 상태로 유지된다.
+      - name: 문제 알리기
+        if: always()
+        run: |
+          title="사이트 갱신에 문제가 있습니다"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "app/github-actions" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ "${{ steps.read.outcome }}" != success ] && [ ! -f problem.md ]; then
+            echo "갱신 프로그램이 실행되지 못했습니다. 사이트는 이전 상태로 유지됩니다." > problem.md
+          fi
+          if [ "${{ job.status }}" != success ] && [ ! -f problem.md ]; then
+            echo "내용을 읽은 뒤 저장하거나 사이트를 만드는 단계에서 멈췄습니다. 사이트는 이전 상태로 유지됩니다." > problem.md
+          fi
+          if [ -f problem.md ]; then
+            printf '\n자세한 기록: %s/%s/actions/runs/%s\n해결되면 이 알림은 자동으로 닫힙니다.\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> problem.md
+            [ -n "$open" ] || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file problem.md
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "해결되었습니다. 사이트가 정상으로 갱신되고 있습니다."
+          fi
+
+      # 공개 저장소는 60일 동안 변화가 없으면 예약 실행이 꺼진다. 30일마다 날짜를 기록해 막는다.
+      - name: 예약 실행이 꺼지지 않게 하기
+        if: always()
+        run: |
+          [ $(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 )) -lt 30 ] && exit 0
+          git stash --quiet --include-untracked || true
+          date -u +%F > sync/last_check.txt
+          git add sync/last_check.txt
+          git commit --quiet -m "예약 실행 유지"
+          git push --quiet
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/notion.yml/enable" --silent
