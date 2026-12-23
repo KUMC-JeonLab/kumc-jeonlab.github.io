@@ -284,9 +284,14 @@ def parse_research(blocks, photo):
     background = [["img", photo(image_url(b))] if b["type"] == "image" else ["p", styled(b)]
                   for b in section(parts, "Background")]
     selected = [["li", styled(b), next(iter(links(b)), "")] for b in section(parts, "Selected Work") if is_bullet(b)]
+    # 소속 센터: 링크가 걸린 줄이 이름, 나머지가 설명. 소제목 아래를 비우면 사이트에서 빠진다
+    about = [b for b in section(parts, "Affiliated Center") if b["type"] == "paragraph"]
+    center = next(({"name": text(b), "link": links(b)[0]} for b in about if links(b)), None)
+    if center:
+        center["text"] = "\n".join(text(b) for b in about if not links(b))
     if not intro or not background:
         raise PartError("소개 문장 또는 Background 내용이 없습니다")
-    return {"intro": intro, "background": [b for b in background if b[1]], "selected": selected}
+    return {"intro": intro, "background": [b for b in background if b[1]], "selected": selected, "center": center}
 
 
 def parse_contact(blocks):
@@ -300,9 +305,10 @@ def parse_contact(blocks):
     info = "\n".join(text(b) for b in section(parts, "Contact") if b["type"] == "paragraph")
     email = re.search(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", info)
     phone = re.search(r"\+?\d[\d ()-]{6,}\d", info)
+    space = "\n".join(text(b) for b in section(parts, "Research Space") if b["type"] == "paragraph")
     if not (english and email and phone and maps):
         raise PartError("영문 주소, email, 전화번호, 지도 링크 가운데 빠진 것이 있습니다")
-    return {"address": english, "korean": korean, "email": email[0], "phone": phone[0], "map": maps[0]}
+    return {"address": english, "korean": korean, "space": space, "email": email[0], "phone": phone[0], "map": maps[0]}
 
 
 # ---------- 사진 ----------
@@ -382,7 +388,7 @@ def put_research(d, blocks, photos):
 
 def put_contact(d, blocks, photos):
     c = parse_contact(blocks)
-    d["contact"].update({k: c[k] for k in ("address", "korean", "email", "phone")})
+    d["contact"].update({k: c[k] for k in ("address", "korean", "space", "email", "phone")})
     d["home"]["map"] = c["map"]
     short = c["address"].replace(", Republic of Korea", "").replace(", Korea University", "\nKorea University")
     d["home"]["contact"] = [short, f"Email: {c['email']}\nTel: {c['phone']}"]
