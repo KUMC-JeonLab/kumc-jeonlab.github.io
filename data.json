@@ -78,7 +78,7 @@
     ],
     [
      "p",
-     "**Associate Professor**\nDepartment of Biomedical Sciences\nKorea University College of Medicine"
+     "**Associate Professor**\nDepartment of Biomedical Sciences\nKorea University College of Medicine\nCenter for Myokine Convergence Research (MRC)"
     ],
     [
      "link",
@@ -196,7 +196,12 @@
      "Plasma Extracellular Vesicles-Derived Complement Proteins as Biomarkers of Sarcopenia Progression in Longitudinal Cohorts. *Journal of Cachexia, Sarcopenia and Muscle*, 2026",
      "https://doi.org/10.1002/jcsm.70350"
     ]
-   ]
+   ],
+   "center": {
+    "name": "Center for Myokine Convergence Research (MRC)",
+    "link": "https://myokinemrc.korea.ac.kr/main/main.html",
+    "text": "Our lab is part of this research center at Korea University. Within the center, we study how cellular senescence contributes to age-related diseases, using multi-omics and proteomic analysis."
+   }
   },
   "Publications": {
    "body": [
@@ -905,7 +910,8 @@
   "korean": "02841 서울특별시 성북구 고려대로 73 (안암동 5가)\n고려대학교 의과대학 본관 613호",
   "phone": "02-2286-1467",
   "email": "ojeon@korea.ac.kr",
-  "photo": ""
+  "photo": "",
+  "space": "Center for Myokine Convergence Research (MRC)\nRoom 3701 (Core Lab-3), 1st Medical Building, Korea University College of Medicine\n고려대학교 의과대학 제1의학관 3층 Core Lab-3 3701호"
  },
  "alumni": [
   {
