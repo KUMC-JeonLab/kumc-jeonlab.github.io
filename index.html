@@ -185,6 +185,7 @@ footer{margin-top:130px;background:#f7f7f5;border-top:1px solid var(--line);font
 footer .wrap{display:flex;justify-content:space-between;gap:20px 60px;flex-wrap:wrap;padding-block:32px}
 footer b{color:var(--dark);font-size:16px}
 footer p{white-space:pre-line}
+footer .aff{display:inline-block;margin-top:14px}
 
 @media(max-width:1250px){:root{--pad:48px}nav{width:76%}
  .mem article{grid-template-columns:140px minmax(0,1fr);gap:26px}.mem img{width:140px;height:180px}
@@ -275,8 +276,9 @@ const start=d=>{
  const amp=s=>esc(s).replace('&amp;','<b style="color:var(--ac)">&amp;</b>');
  $('.logo').innerHTML=`${esc(n1)}<small>${esc(n2.join(' '))}</small>`;
  $('#nav').innerHTML=`<div class="home"><a class="top" href="#home">Home</a></div>`+d.menu.map(m=>`<div data-m="${esc(m.label)}"><a class="top" href="#${slug(m.pages[0])}">${esc(m.label)}</a>${m.pages.length>1?`<div class="drop">${m.pages.map(p=>`<a href="#${slug(p)}">${esc(p)}</a>`).join('')}</div>`:''}</div>`).join('');
+ // 소속 센터의 이름과 링크는 Notion의 Research 페이지에서 온다. 로고 파일은 마이오카인 융합 연구센터의 것이라 다른 센터 이름이면 글자로 보여 준다
  const center=d.pages.Research.center;
- $('#foot').innerHTML=`<div><b>${esc(name)}</b><p>${esc(H.heading)}</p>${center&&url(center.link)?`<p>Affiliated with <a style="text-decoration:underline;text-underline-offset:3px" href="${url(center.link)}">${esc(center.name)}</a></p>`:''}</div><p>${esc(H.contact[0])}</p><p>${mail(esc(H.contact[1]))}</p>`;
+ $('#foot').innerHTML=`<div><b>${esc(name)}</b><p>${esc(H.heading)}</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(H.contact[0])}</p><p>${mail(esc(H.contact[1]))}</p>`;
 
  const pubCard=p=>`<a class="card" href="${url(p.Link)}">${pic(p.Figure,'paper_figure','fig')}<span class="yr">${esc(p.Year)}</span><div class="txt"><h3>${esc(p.Title)}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}</p></div></a>`;
  const shot=(g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','fig',g.Caption)}<div class="txt"><h3>${esc(g.Caption)}</h3><span class="read">Read More →</span></div></a>`;
