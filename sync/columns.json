@@ -1,1 +1,75 @@
-{}
+{
+ "Members": {
+  "공개": "XIfe",
+  "Name": "title",
+  "Group": "XhN%60",
+  "Period": "%7DJoC",
+  "Position": "k%5Cgr",
+  "Research Field": "~bNC",
+  "Email": "h%40Xi",
+  "Photo": "hGRn",
+  "Order": "s%3E%7Cc",
+  "Current Position": "MTay"
+ },
+ "Publications": {
+  "공개": "_h%3Ad",
+  "Title": "title",
+  "Year": "wZNE",
+  "Authors": "IDJt",
+  "Journal": "Ycnq",
+  "No.": "%3A%40tx",
+  "Type": "vy%60%3B",
+  "Citation": "%5CRbW",
+  "Link": "%5E_NJ",
+  "Selected": "dvXS",
+  "Figure": "r%3FxH"
+ },
+ "News": {
+  "공개": "YKeR",
+  "Title": "title",
+  "Date": "q%7BlT",
+  "Category": "%7C%7DPC",
+  "Source": "ELjZ",
+  "Link": "mbJV",
+  "Photo": "x%40J%3B"
+ },
+ "Gallery": {
+  "공개": "lCuH",
+  "Caption": "title",
+  "Photo": "ucfQ",
+  "Date": "%5DAT_",
+  "Order": "%5DM%5C%3D",
+  "홈에 표시": "oVnW",
+  "Gallery only": "iKIP"
+ },
+ "Patents": {
+  "공개": "Jw%7Bp",
+  "Title": "title",
+  "Year": "nMAk",
+  "Inventors": "YjE%3D",
+  "Number": "wEAB"
+ },
+ "Research Topics": {
+  "공개": "dspb",
+  "Title": "title",
+  "Summary": "%5CyFE",
+  "Description": "M%7ChG",
+  "Image": "cRM%5E",
+  "Order": "_WSI"
+ },
+ "Research Details": {
+  "공개": "OG%3B%5E",
+  "Title": "title",
+  "Topic": "fgb%3A",
+  "Main research": "%5EvY%5C",
+  "Key technologies": "%5EfH%5B",
+  "Figure": "%7DBSI",
+  "Order": "%40zSy"
+ },
+ "Banners": {
+  "공개": "iOVo",
+  "Place": "title",
+  "Text": "Pl%7CU",
+  "Photo": "B%7Cpo"
+ }
+}
