@@ -39,7 +39,20 @@
  },
  "menu": [
   {
-   "label": "About",
+   "label": "Research",
+   "pages": [
+    "Research"
+   ]
+  },
+  {
+   "label": "Publications",
+   "pages": [
+    "Publications",
+    "Patents"
+   ]
+  },
+  {
+   "label": "People",
    "pages": [
     "Principal Investigator",
     "Members",
@@ -47,25 +60,29 @@
    ]
   },
   {
-   "label": "Lab",
+   "label": "News",
    "pages": [
-    "Research",
-    "Publications",
-    "Patents"
+    "News"
    ]
   },
   {
-   "label": "Community",
+   "label": "Gallery",
    "pages": [
-    "News",
     "Gallery"
+   ]
+  },
+  {
+   "label": "Jobs",
+   "pages": [
+    "Jobs"
    ]
   },
   {
    "label": "Contact",
    "pages": [
     "Contact"
-   ]
+   ],
+   "hidden": true
   }
  ],
  "pages": {
@@ -882,25 +899,40 @@
   }
  ],
  "banners": {
-  "About": {
+  "Research": {
+   "text": "Research Topics\nof Jeon Lab",
+   "photo": "img/banner_lab.jpg",
+   "need": "banner"
+  },
+  "Publications": {
+   "text": "Publications\nand Patents",
+   "photo": "img/banner_lab.jpg",
+   "need": "banner"
+  },
+  "People": {
    "text": "People of\nJeon Lab",
    "photo": "",
-   "need": "banner_about"
+   "need": "banner"
   },
-  "Lab": {
-   "text": "Research, Publications\nand Patents",
-   "photo": "img/banner_lab.jpg",
-   "need": ""
-  },
-  "Community": {
-   "text": "News and Photos\nof Jeon Lab",
+  "News": {
+   "text": "News of\nJeon Lab",
    "photo": "",
-   "need": "banner_community"
+   "need": "banner"
+  },
+  "Gallery": {
+   "text": "Photos of\nJeon Lab",
+   "photo": "",
+   "need": "banner"
+  },
+  "Jobs": {
+   "text": "Join\nJeon Lab",
+   "photo": "",
+   "need": "banner"
   },
   "Contact": {
    "text": "Location and\nContact",
    "photo": "",
-   "need": "banner_contact"
+   "need": "banner"
   }
  },
  "contact": {
@@ -953,5 +985,6 @@
    "Number": "US Patent 9849128"
   }
  ],
- "details": []
+ "details": [],
+ "jobs": []
 }
