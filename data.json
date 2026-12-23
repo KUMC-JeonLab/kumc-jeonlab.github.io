@@ -302,6 +302,15 @@
    "Field": "Spaceflight-induced aging, systems biology",
    "Email": "99sky128@korea.ac.kr",
    "Photo": "img/member8.jpg"
+  },
+  {
+   "Name": "이한별 (영문 이름 추가 필요)",
+   "Group": "Administrative Staff",
+   "Position": "Administrative Staff",
+   "Period": "Current",
+   "Field": "",
+   "Email": "26f84@kumc.or.kr",
+   "Photo": ""
   }
  ],
  "publications": [
@@ -986,5 +995,36 @@
   }
  ],
  "details": [],
- "jobs": []
+ "jobs": [
+  {
+   "Position": "Future Lab Members",
+   "Draft": true,
+   "Description": "These points apply to every position in our lab.",
+   "Look": [
+    "Interest in aging and cellular senescence",
+    "Careful and honest record keeping",
+    "Good teamwork and communication"
+   ]
+  },
+  {
+   "Position": "Graduate Students & Interns",
+   "Draft": true,
+   "Description": "For students who want to study for a graduate degree or gain research experience.",
+   "Look": [
+    "Background in life science, biomedical engineering or a related field",
+    "Willingness to learn wet-lab and data analysis skills",
+    "Time to take part in research on a regular basis"
+   ]
+  },
+  {
+   "Position": "Postdoctoral Researchers",
+   "Draft": true,
+   "Description": "For researchers who want to lead a project on cellular senescence and age-related diseases.",
+   "Look": [
+    "Ph.D. in life science, biomedical engineering or a related field",
+    "Research experience related to our topics",
+    "Ability to plan and lead a project"
+   ]
+  }
+ ]
 }
