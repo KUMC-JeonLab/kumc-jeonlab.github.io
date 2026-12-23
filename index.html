@@ -30,8 +30,9 @@ header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(-
 header::before{content:"";position:fixed;inset:var(--bar) 0 0;background:rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .18s}
 header::after{content:"";position:absolute;left:0;right:0;top:var(--bar);height:146px;background:#fff;opacity:0;visibility:hidden;transition:opacity .18s}
 .bar{position:relative;z-index:1;height:var(--bar);display:flex;align-items:center;justify-content:center}
-.logo{position:absolute;left:20px;top:0;line-height:var(--bar);font-family:var(--ui);font-weight:900;font-size:27px;letter-spacing:-.04em;text-transform:uppercase;color:var(--ac);white-space:nowrap}
-.logo small{font-size:18px;font-weight:700;letter-spacing:0;color:var(--dark);margin-left:3px}
+.logo{position:absolute;left:20px;top:0;line-height:var(--bar)}
+.logo,.mark{font-family:var(--ui);font-weight:900;font-size:27px;letter-spacing:-.04em;text-transform:uppercase;color:var(--ac);white-space:nowrap}
+.logo small,.mark small{font-size:18px;font-weight:700;letter-spacing:0;color:var(--dark);margin-left:3px}
 nav{display:flex;width:82.3%}
 nav>div{flex:1;position:relative;text-align:center;white-space:nowrap}
 nav [data-m=People]{min-width:190px}
@@ -187,7 +188,8 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .back{display:inline-block;margin-top:34px}
 footer{margin-top:130px;background:#f7f7f5;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px 60px;flex-wrap:wrap;padding-block:32px}
-footer b{color:var(--dark);font-size:16px}
+.mark{display:inline-block;line-height:30px;margin-bottom:6px}
+footer .lablogo{height:36px;margin-bottom:8px}
 footer p{white-space:pre-line}
 footer .aff{display:inline-block;margin-top:14px}
 
@@ -284,7 +286,12 @@ const start=d=>{
  $('#nav').innerHTML=`<div class="home"><a class="top" href="#home">Home</a></div>`+d.menu.filter(m=>!m.hidden).map(m=>`<div data-m="${esc(m.label)}"><a class="top" href="#${slug(m.pages[0])}">${esc(m.label)}</a>${m.pages.length>1?`<div class="drop">${m.pages.map(p=>`<a href="#${slug(p)}">${esc(p)}</a>`).join('')}</div>`:''}</div>`).join('');
  // 소속 센터의 이름과 링크는 Notion의 Research 페이지에서 온다. 로고 파일은 마이오카인 융합 연구센터의 것이라 다른 센터 이름이면 글자로 보여 준다
  const center=d.pages.Research.center;
- $('#foot').innerHTML=`<div><b>${esc(name)}</b><p>${esc(H.heading)}</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(H.contact[0])}</p><p>${mail(esc(H.contact[1]))}\n<a class="link" href="#contact">Contact and Location</a></p>`;
+ // 연구실 로고가 정해지면 파일을 img에 넣고 이름을 적는다. 예: 'img/lab_logo.svg'. 비어 있으면 맨 위와 같은 글자가 나온다
+ const labLogo='';
+ // Contact 페이지의 Research Space에서 호실이 적힌 줄만 가져와 주소에 더한다
+ const room=(d.contact.space||'').split('\n').find(x=>/^Room /.test(x))||'',addr=H.contact[0].split('\n');
+ if(room)addr.splice(1,0,room.replace(/, Korea University.*/,''));
+ $('#foot').innerHTML=`<div>${labLogo?`<img class="lablogo" src="${labLogo}" alt="${esc(name)}">`:`<a class="mark" href="#home">${$('.logo').innerHTML}</a>`}<p>${esc(H.heading)}\nSince 2020</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(addr.join('\n'))}</p><p>${mail(esc(H.contact[1]))}\n<a class="link" href="#contact">Contact and Location</a></p>`;
 
  const pubCard=p=>`<a class="card" href="${url(p.Link)}">${pic(p.Figure,'paper_figure','fig')}<span class="yr">${esc(p.Year)}</span><div class="txt"><h3>${esc(p.Title)}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}</p></div></a>`;
  const shot=(g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','fig',g.Caption)}<div class="txt"><h3>${esc(g.Caption)}</h3><span class="read">Read More →</span></div></a>`;
