@@ -33,7 +33,8 @@ header::after{content:"";position:absolute;left:0;right:0;top:var(--bar);height:
 .logo{position:absolute;left:20px;top:0;line-height:var(--bar);font-family:var(--ui);font-weight:900;font-size:27px;letter-spacing:-.04em;text-transform:uppercase;color:var(--ac);white-space:nowrap}
 .logo small{font-size:18px;font-weight:700;letter-spacing:0;color:var(--dark);margin-left:3px}
 nav{display:flex;width:82.3%}
-nav>div{flex:1;position:relative;text-align:center}
+nav>div{flex:1;position:relative;text-align:center;white-space:nowrap}
+nav [data-m=People]{min-width:190px}
 nav .top{display:inline-block;height:var(--bar);line-height:var(--bar);font-weight:700;text-transform:uppercase;position:relative}
 nav .top::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;background:var(--ac);opacity:0}
 nav>div:hover .top,nav .on>.top{color:var(--ac)}
@@ -180,6 +181,9 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .post img{width:100%;border-radius:12px}
 .center{margin-top:22px;padding:22px 26px;border-radius:11px;background:var(--fill)}
 .center p{margin-top:8px;max-width:62em;font-size:15.5px;line-height:1.7;white-space:pre-line}
+.job{margin-top:22px;max-width:62em;line-height:1.75;white-space:pre-line}
+.draft{display:inline-block;padding:0 10px;border:1px solid var(--ac);border-radius:4px;color:var(--ac);font-size:13px;line-height:22px;vertical-align:middle}
+.copy{display:grid;grid-template-columns:minmax(0,420px) 170px;gap:12px;align-items:center;margin-top:20px}
 .back{display:inline-block;margin-top:34px}
 footer{margin-top:130px;background:#f7f7f5;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px 60px;flex-wrap:wrap;padding-block:32px}
@@ -187,7 +191,7 @@ footer b{color:var(--dark);font-size:16px}
 footer p{white-space:pre-line}
 footer .aff{display:inline-block;margin-top:14px}
 
-@media(max-width:1250px){:root{--pad:48px}nav{width:76%}
+@media(max-width:1250px){:root{--pad:48px}nav{width:auto;flex:1;margin:0 10px 0 146px}nav>div{flex:1 1 auto}
  .mem article{grid-template-columns:140px minmax(0,1fr);gap:26px}.mem img{width:140px;height:180px}
  .six{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){
@@ -196,9 +200,9 @@ footer .aff{display:inline-block;margin-top:14px}
  #burger{display:grid;place-items:center;width:44px;height:44px}
  #burger i,#burger i::before,#burger i::after{display:block;width:22px;height:2px;background:var(--ink);content:"";position:relative}
  #burger i::before{position:absolute;top:-7px}#burger i::after{position:absolute;top:7px}
- nav{display:none;position:absolute;left:0;right:0;width:auto;top:var(--bar);max-height:calc(100vh - var(--bar));overflow:auto;background:#fff;padding:8px 24px 24px;box-shadow:0 14px 24px rgba(0,0,0,.1)}
+ nav{display:none;position:absolute;left:0;right:0;margin:0;top:var(--bar);max-height:calc(100vh - var(--bar));overflow:auto;background:#fff;padding:8px 24px 24px;box-shadow:0 14px 24px rgba(0,0,0,.1)}
  nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
- nav>div{text-align:left}nav .home{grid-column:1/-1}
+ nav>div{text-align:left;white-space:normal}nav .home{grid-column:1/-1}nav [data-m=People]{min-width:0}.drop a{height:auto;line-height:20px;padding:10px 0}
  nav .top{height:44px;line-height:44px}
  .drop{position:static;height:auto;padding:0;visibility:visible;opacity:1}
  .rail{grid-auto-columns:calc((100% - 22px)/2)}
@@ -217,7 +221,7 @@ footer .aff{display:inline-block;margin-top:14px}
 }
 @media(max-width:600px){
  :root{--pad:18px}.logo{left:18px}
- .cards,.duo,.cols{grid-template-columns:minmax(0,1fr)}
+ .cards,.duo,.cols,.copy{grid-template-columns:minmax(0,1fr)}
  .tri{gap:8px}.tri b{font-size:13px}
  .rail,.two .rail{grid-auto-columns:86%;gap:14px}
  .sub{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}.sub>div:first-child{padding:24px 18px}.sub>img{height:130px}
@@ -249,7 +253,7 @@ const rich=s=>mail(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const url=u=>/^https?:/.test(u||'')?esc(u):'';
 const pi=s=>esc(s).replace(/Jeon OH?\b/g,'<b>$&</b>');
-const PH={paper_figure:'논문 대표 그림 자리',news_photo:'기사 사진 자리',activity_photo:'연구실 활동 사진 자리',research_figure:'연구 그림 자리',banner_about:'About 배너 사진 자리',banner_community:'Community 배너 사진 자리',banner_contact:'Contact 배너 사진 자리',building:'의과대학 본관 사진 자리',map:'Google 지도에서 위치 보기',person:'인물 사진 자리'};
+const PH={paper_figure:'논문 대표 그림 자리',news_photo:'기사 사진 자리',activity_photo:'연구실 활동 사진 자리',research_figure:'연구 그림 자리',banner:'배너 사진 자리',building:'의과대학 본관 사진 자리',map:'Google 지도에서 위치 보기',person:'인물 사진 자리'};
 const slot=(k,c='')=>`<img class="ph ${c}" src="img/placeholder/${esc(k)}.png" alt="${esc(PH[k]||'')}" loading="lazy">`;
 const pic=(src,need,c='',alt='')=>src?`<img class="${c}" src="${esc(src)}" alt="${esc(alt)}">`:slot(need,c);
 const groups=(a,k)=>a.reduce((m,x)=>(m.has(x[k])?m.get(x[k]).push(x):m.set(x[k],[x]),m),new Map());
@@ -271,14 +275,16 @@ const start=d=>{
  const homePhotos=d.gallery.map((g,i)=>g.Home&&!g.GalleryOnly?i:-1).filter(i=>i>=0);
  const H=d.home,name=H.title.split(' | ')[0],[n1,...n2]=name.split(' '),S=H.sections;
  const lab=H.heading.replace(/ and /g,' & ');
+ // 공개한 모집 분야가 없으면 Jobs 메뉴를 숨긴다. Contact는 메뉴에 없고 모든 페이지 맨 아래에서 연결한다
+ d.menu=d.menu.filter(m=>m.label!=='Jobs'||d.jobs.length);
  const of=t=>d.menu.find(m=>m.pages.includes(t));
  const page=k=>d.menu.flatMap(m=>m.pages).find(t=>slug(t)===k);
  const amp=s=>esc(s).replace('&amp;','<b style="color:var(--ac)">&amp;</b>');
  $('.logo').innerHTML=`${esc(n1)}<small>${esc(n2.join(' '))}</small>`;
- $('#nav').innerHTML=`<div class="home"><a class="top" href="#home">Home</a></div>`+d.menu.map(m=>`<div data-m="${esc(m.label)}"><a class="top" href="#${slug(m.pages[0])}">${esc(m.label)}</a>${m.pages.length>1?`<div class="drop">${m.pages.map(p=>`<a href="#${slug(p)}">${esc(p)}</a>`).join('')}</div>`:''}</div>`).join('');
+ $('#nav').innerHTML=`<div class="home"><a class="top" href="#home">Home</a></div>`+d.menu.filter(m=>!m.hidden).map(m=>`<div data-m="${esc(m.label)}"><a class="top" href="#${slug(m.pages[0])}">${esc(m.label)}</a>${m.pages.length>1?`<div class="drop">${m.pages.map(p=>`<a href="#${slug(p)}">${esc(p)}</a>`).join('')}</div>`:''}</div>`).join('');
  // 소속 센터의 이름과 링크는 Notion의 Research 페이지에서 온다. 로고 파일은 마이오카인 융합 연구센터의 것이라 다른 센터 이름이면 글자로 보여 준다
  const center=d.pages.Research.center;
- $('#foot').innerHTML=`<div><b>${esc(name)}</b><p>${esc(H.heading)}</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(H.contact[0])}</p><p>${mail(esc(H.contact[1]))}</p>`;
+ $('#foot').innerHTML=`<div><b>${esc(name)}</b><p>${esc(H.heading)}</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(H.contact[0])}</p><p>${mail(esc(H.contact[1]))}\n<a class="link" href="#contact">Contact and Location</a></p>`;
 
  const pubCard=p=>`<a class="card" href="${url(p.Link)}">${pic(p.Figure,'paper_figure','fig')}<span class="yr">${esc(p.Year)}</span><div class="txt"><h3>${esc(p.Title)}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}</p></div></a>`;
  const shot=(g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','fig',g.Caption)}<div class="txt"><h3>${esc(g.Caption)}</h3><span class="read">Read More →</span></div></a>`;
@@ -297,7 +303,7 @@ const start=d=>{
  const V={
   'Principal Investigator':P=>{const [nm,role,link,...rest]=P.body,[r,...aff]=role[1].replace(/\*\*/g,'').split('\n');
    return `<div class="pi">${pic(P.photo,'person','',nm[1])}<div><h2 class="big">${esc(nm[1])}</h2><div class="vb">${esc(r)}</div><p>${esc(aff.join('\n'))}\n${esc(d.contact.address)}</p><p style="margin-top:8px"><a class="link" href="${url(link[2])}">${esc(link[1])}</a></p><a class="btn" href="#contact">Contact Information</a></div></div>${rest.map(b=>block(b[0]==='h3'?['h2',b[1]]:b)).join('')}`},
-  'Members':()=>[...groups(d.members,'Group')].map(([g,a])=>`<div class="grp">${sec(g+(a.length>1?'s':''))}<div class="mem">${a.map(m=>`<article>${pic(m.Photo,'person','',m.Name)}<div><h3>${esc(m.Name)}</h3><div class="vb">${esc(m.Position)} (${esc(m.Period)})</div><h4>Research Field</h4>${box(esc(m.Field))}<h4>Contact</h4><b style="font-weight:600">Email</b> ${esc(m.Email)}</div></article>`).join('')}</div></div>`).join(''),
+  'Members':()=>[...groups(d.members,'Group')].map(([g,a])=>`<div class="grp">${sec(g+(a.length>1&&!/staff$/i.test(g)?'s':''))}<div class="mem">${a.map(m=>`<article>${pic(m.Photo,'person','',m.Name)}<div><h3>${esc(m.Name)}</h3><div class="vb">${esc(m.Position)} (${esc(m.Period)})</div>${m.Field?`<h4>Research Field</h4>${box(esc(m.Field))}`:''}<h4>Contact</h4><b style="font-weight:600">Email</b> ${esc(m.Email)}</div></article>`).join('')}</div></div>`).join(''),
   'Alumni':()=>`<div class="grp">${sec('Alumni')}<div class="mem">${d.alumni.map(m=>`<article class="nophoto"><div><h3>${esc(m.Name)}</h3><div class="vb">${esc(m.Period)}</div><h4>Research Field</h4>${box(esc(m.Field))}<h4>Current Position</h4>${m.Now?box(esc(m.Now)):need('현재 소속 필요')}</div></article>`).join('')}</div></div>`,
   'Research':P=>{const frame=(t,a)=>`<div class="frame"><h3>${esc(t)}</h3>${a.map(b=>b[0]==='img'?`<img src="${esc(b[1])}" alt="">`:`<p>${rich(b[1])}</p>`).join('')}</div>`;
    const mini=x=>`<div class="frame mini"><h3>${esc(x.Title)}</h3>${pic(x.Figure,'research_figure')}<div class="pair"><div><b>Main research</b>${esc(x.Main)}</div><div><b>Key technologies</b>${esc(x.Key)}</div></div></div>`;
@@ -309,6 +315,8 @@ const start=d=>{
   'Patents':()=>[...groups(d.patents,'Year')].map(([y,a])=>block(['h2',y])+a.map(p=>block(['patent',p.Title,p.Inventors,p.Number])).join('')).join(''),
   'News':()=>`<div class="six">${d.news.map(n=>{const u=url(n.Link),t=u?'a':'div';return `<${t} class="card"${u?` href="${u}"`:''}>${pic(n.Image,'news_photo')}<div><h3>${esc(n.Title)}</h3><small>${esc(n.Source||n.Category)}</small><small>${esc(n.Date.replace(/-/g,'/')||'날짜 필요')}</small></div></${t}>`}).join('')}</div>`,
   'Gallery':()=>`<div class="six">${d.gallery.map((g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','',g.Caption)}<div><h3>${esc(g.Caption)}</h3><small>${esc(g.Date||'설명, 날짜 필요')}</small></div></a>`).join('')}</div>`,
+  'Jobs':()=>d.jobs.map(j=>`<div class="grp"><h2 class="sec">${esc(j.Position)}${j.Draft?' <small class="draft">Draft</small>':''}</h2><p class="job">${esc(j.Description)}</p><h3 class="lab">What We Look For</h3><div class="list">${j.Look.map(x=>`<div class="wk">${esc(x)}</div>`).join('')}</div></div>`).join('')
+    +`<div class="grp">${sec('Contact')}<p class="job">If you are interested in joining our lab, please send your CV and a short introduction to the address below.</p><div class="copy">${box(`<b>E-MAIL</b> <span id="addr">${esc(d.contact.email)}</span>`,'mail')}<button type="button" class="btn" id="copy">Copy Address</button></div></div>`,
   'Contact':()=>{const c=d.contact;return `<h2 class="big">${esc(c.name)}</h2><div class="vb">${esc(c.role)}</div><div class="con"><div><p>${esc(c.address)}\n${esc(c.korean)}</p>${c.space?`<h3 class="lab">Research Space</h3><p style="margin-top:0">${esc(c.space)}</p>`:''}${box(`<b>PHONE</b> ${esc(c.phone)}`,'tel')}${box(`<b>E-MAIL</b> ${esc(c.email)}`,'mail')}</div><a class="map" href="${url(H.map)}">${slot('map')}</a></div>${pic(c.photo,'building','wide')}`},
  };
  const sub=t=>{const P=d.pages[t]||{},m=of(t),b=d.banners[m.label];
@@ -334,13 +342,15 @@ const start=d=>{
   bt.forEach((b,k)=>b.onclick=()=>{clearInterval(timer);set(k+1)});
   if(!still)timer=setInterval(()=>set((cur+1)%n),6000)};
 
+ const copy=()=>{const b=$('#copy');if(b)b.onclick=()=>navigator.clipboard.writeText($('#addr').textContent).then(()=>{b.textContent='Copied'},()=>getSelection().selectAllChildren($('#addr')))};
+
  const show=()=>{const [,k,i]=location.hash.match(/^#?(.*?)(?:-(\d+))?$/),t=page(k);
   $('#main').innerHTML=t==='Gallery'&&d.gallery[i-1]?post(i-1):t?sub(t):home();
   $$('nav>div').forEach(e=>e.classList.toggle('on',t?e.dataset.m===of(t).label:e.className.includes('home')));
   $$('.drop a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#nav').classList.remove('open');$('header').classList.add('shut');$('#burger').setAttribute('aria-expanded','false');
   if(document.activeElement?.closest?.('nav'))document.activeElement.blur();
-  dots();years();hero();scrollTo(0,0)};
+  dots();years();hero();copy();scrollTo(0,0)};
  addEventListener('hashchange',show);show();
 };
 $('#nav').onpointerenter=()=>$('header').classList.remove('shut');

@@ -50,6 +50,7 @@ TABLES = {
     "Research Topics": ("43e22ff8-bd92-81bf-b09f-000be1ab84b7", ["Title", "Summary", "Description", "Image"], ["Order"]),
     "Research Details": ("43e22ff8-bd92-81ca-b0d4-000bea233fe0",
                          ["Title", "Topic", "Main research", "Key technologies"], ["Figure", "Order"]),
+    "Jobs": ("43f22ff8-bd92-814a-bcca-000ba02d4a44", ["Position", "Description", "What we look for"], ["Order", "Draft"]),
     "Banners": ("43e22ff8-bd92-8175-b47e-000ba3ab0abd", ["Place"], ["Text", "Photo"]),
 }
 NEVER_EMPTY = ["Members", "Publications", "Research Topics"]
@@ -58,9 +59,9 @@ PAGES = {
     "Research": "43e22ff8bd928160b943ee40d921526a",
     "Contact": "43e22ff8bd9281d0ae48d694cab71bbe",
 }
-GROUP_ORDER = ["Research Professor", "Graduate Student", "Intern"]
+GROUP_ORDER = ["Research Professor", "Graduate Student", "Intern", "Administrative Staff"]
 FILES = {"Photo", "Figure", "Image"}
-CHECKS = {"공개", "Selected", "홈에 표시", "Gallery only"}
+CHECKS = {"공개", "Selected", "홈에 표시", "Gallery only", "Draft"}
 
 
 class SyncError(Exception):
@@ -446,6 +447,13 @@ def put_details(d, rows, photos):
                     for r in sorted(rows, key=lambda r: number(r["Order"]))]
 
 
+def put_jobs(d, rows, photos):
+    """공개한 항목이 없으면 사이트에서 Jobs 메뉴가 사라진다."""
+    d["jobs"] = [{"Position": r["Position"], "Draft": r["Draft"], "Description": r["Description"],
+                  "Look": [s.strip() for s in r["What we look for"].split("\n") if s.strip()]}
+                 for r in sorted(rows, key=lambda r: number(r["Order"]))]
+
+
 def put_banners(d, rows, photos):
     places = {r["Place"]: r for r in rows}
     if "Home" in places:
@@ -461,7 +469,7 @@ def put_banners(d, rows, photos):
 
 
 PUT = {"Members": put_members, "Publications": put_publications, "News": put_news, "Gallery": put_gallery,
-       "Patents": put_patents, "Research Topics": put_topics, "Research Details": put_details,
+       "Patents": put_patents, "Research Topics": put_topics, "Research Details": put_details, "Jobs": put_jobs,
        "Banners": put_banners, "Principal Investigator": put_pi, "Research": put_research, "Contact": put_contact}
 
 
