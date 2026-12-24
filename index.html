@@ -17,7 +17,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#37352f;--dark:#1a1a1a;--sub:#5f5e5b;--line:#ececea;--fill:#f1f1ef;--ac:#8b1a2e;--pad:97px;--bar:62px;--ui:Inter,"Noto Sans KR",system-ui,sans-serif}
+/* 사이트의 붉은색은 아래 --ac 한 곳에서만 바꾼다 (지금은 로고와 같은 색) */
+:root{color-scheme:light;--ink:#37352f;--dark:#1a1a1a;--sub:#5f5e5b;--line:#ececea;--fill:#f1f1ef;--ac:#8b0029;--pad:97px;--bar:62px;--ui:Inter,"Noto Sans KR",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans KR",Inter,system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
@@ -65,7 +66,7 @@ nav>div:hover .top::after{opacity:1}
 .hero li button{display:flex;align-items:baseline;gap:11px;padding:4px 0;font-size:clamp(14px,.85vw,16px)}
 .hero li span{font-size:1.35em;font-weight:600;color:#7b7974;font-variant-numeric:tabular-nums}
 .hero li .on{font-weight:700}.hero li .on span,.hero li button:hover span{color:var(--ac);font-weight:700}
-.btn:hover{background:#6f1424}
+.btn:hover{background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2))}
 
 /* sections and cards */
 section{margin-top:88px}
