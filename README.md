@@ -1,6 +1,6 @@
 # kumc-jeonlab.github.io
 
-Jeon Lab 웹사이트입니다. 내용은 Notion에서 고치고, 이 저장소는 몇 시간에 한 번 Notion의 "공개" 항목을 읽어 사이트를 갱신합니다.
+ART Lab 웹사이트입니다. 내용은 Notion에서 고치고, 이 저장소는 몇 시간에 한 번 Notion의 "공개" 항목을 읽어 사이트를 갱신합니다.
 
 - `index.html`: 디자인
 - `data.json`, `img/`: Notion에서 가져온 내용과 사진. 자동으로 덮어쓰므로 직접 고치지 않습니다.
