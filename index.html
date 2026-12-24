@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Jeon Lab | Aging Research and Technology</title>
+<title>ART Lab | Aging Research &amp; Technology</title>
 <!-- 의견을 받는 동안 검색 결과에 나오지 않게 한다. 정식 공개 때 이 줄을 지운다 -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Laboratory of Aging Research and Technology, Korea University College of Medicine">
-<meta property="og:title" content="Jeon Lab | Aging Research and Technology">
-<meta property="og:description" content="Laboratory of Aging Research and Technology, Korea University College of Medicine">
+<meta name="description" content="Laboratory of Aging Research &amp; Technology, Korea University College of Medicine">
+<meta property="og:title" content="ART Lab | Aging Research &amp; Technology">
+<meta property="og:description" content="Laboratory of Aging Research &amp; Technology, Korea University College of Medicine">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kumc-jeonlab.github.io/">
 <meta property="og:image" content="https://kumc-jeonlab.github.io/img/banner.jpg">
@@ -30,9 +30,8 @@ header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(-
 header::before{content:"";position:fixed;inset:var(--bar) 0 0;background:rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .18s}
 header::after{content:"";position:absolute;left:0;right:0;top:var(--bar);height:146px;background:#fff;opacity:0;visibility:hidden;transition:opacity .18s}
 .bar{position:relative;z-index:1;height:var(--bar);display:flex;align-items:center;justify-content:center}
-.logo{position:absolute;left:20px;top:0;line-height:var(--bar)}
-.logo,.mark{font-family:var(--ui);font-weight:900;font-size:27px;letter-spacing:-.04em;text-transform:uppercase;color:var(--ac);white-space:nowrap}
-.logo small,.mark small{font-size:18px;font-weight:700;letter-spacing:0;color:var(--dark);margin-left:3px}
+.logo{position:absolute;left:20px;top:0;line-height:var(--bar);font-family:var(--ui);font-weight:900;font-size:27px;letter-spacing:-.04em;text-transform:uppercase;color:var(--ac);white-space:nowrap}
+.logo small{font-size:18px;font-weight:700;letter-spacing:0;color:var(--dark);margin-left:3px}
 nav{display:flex;width:82.3%}
 nav>div{flex:1;position:relative;text-align:center;white-space:nowrap}
 nav [data-m=People]{min-width:190px}
@@ -188,8 +187,8 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .back{display:inline-block;margin-top:34px}
 footer{margin-top:130px;background:#f7f7f5;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px 60px;flex-wrap:wrap;padding-block:32px}
-.mark{display:flex;align-items:center;width:max-content;margin-bottom:8px;color:#8b0029;line-height:1}
-.mark img{height:46px;margin:0 9px 0 -1px}
+.mark{display:block;width:max-content;margin:-4px 0 6px -4px}
+.mark img{height:54px}
 footer p{white-space:pre-line}
 footer .aff{display:inline-block;margin-top:14px}
 
@@ -276,7 +275,6 @@ const start=d=>{
  d.gallery.sort((a,b)=>!!a.GalleryOnly-!!b.GalleryOnly);
  const homePhotos=d.gallery.map((g,i)=>g.Home&&!g.GalleryOnly?i:-1).filter(i=>i>=0);
  const H=d.home,name=H.title.split(' | ')[0],[n1,...n2]=name.split(' '),S=H.sections;
- const lab=H.heading.replace(/ and /g,' & ');
  // 공개한 모집 분야가 없으면 Jobs 메뉴를 숨긴다. Contact는 메뉴에 없고 모든 페이지 맨 아래에서 연결한다
  d.menu=d.menu.filter(m=>m.label!=='Jobs'||d.jobs.length);
  const of=t=>d.menu.find(m=>m.pages.includes(t));
@@ -289,7 +287,7 @@ const start=d=>{
  // Contact 페이지의 Research Space에서 호실이 적힌 줄만 가져와 주소에 더한다
  const room=(d.contact.space||'').split('\n').find(x=>/^Room /.test(x))||'',addr=H.contact[0].split('\n');
  if(room)addr.splice(1,0,room.replace(/, Korea University.*/,''));
- $('#foot').innerHTML=`<div><a class="mark" href="#home"><img src="img/lab_logo.svg" alt="">${$('.logo').innerHTML}</a><p>${esc(H.heading)}\nSince 2020</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(addr.join('\n'))}</p><p>${mail(esc(H.contact[1]))}\n<a class="link" href="#contact">Contact and Location</a></p>`;
+ $('#foot').innerHTML=`<div><a class="mark" href="#home"><img src="img/lab_logo.svg" alt="${esc(name)}"></a><p>${esc(H.heading)}\nSince 2020</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(addr.join('\n'))}</p><p>${mail(esc(H.contact[1]))}\n<a class="link" href="#contact">Contact and Location</a></p>`;
 
  const pubCard=p=>`<a class="card" href="${url(p.Link)}">${pic(p.Figure,'paper_figure','fig')}<span class="yr">${esc(p.Year)}</span><div class="txt"><h3>${esc(p.Title)}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}</p></div></a>`;
  const shot=(g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','fig',g.Caption)}<div class="txt"><h3>${esc(g.Caption)}</h3><span class="read">Read More →</span></div></a>`;
@@ -298,7 +296,7 @@ const start=d=>{
   return u?`<a class="card item" href="${u}">${inner}</a>`:`<div class="card item">${inner}</div>`};
 
  const home=()=>`<div class="hero"><img class="on" src="${esc(H.banner)}" alt="">${H.topics.map(t=>`<img class="part" src="${esc(t.Image)}" alt="">`).join('')}
- <div><p class="wel">Welcome to</p><h1><b>${esc(n1)}</b> ${esc(n2.join(' '))}</h1><h2>${amp(lab)}</h2><p class="des">${esc(H.mission)}</p>
+ <div><p class="wel">Welcome to</p><h1><b>${esc(n1)}</b> ${esc(n2.join(' '))}</h1><h2>${amp(H.heading)}</h2><p class="des">${esc(H.mission)}</p>
  <ul>${H.topics.map((t,i)=>`<li><button type="button" data-i="${i+1}"><span>0${i+1}</span>${esc(t.Title)}</button></li>`).join('')}</ul></div></div>
  <div class="wrap">
  <section>${sec(S[0])}<div class="cards">${H.topics.map(t=>`<a class="card" href="#research"><img src="${esc(t.Image)}" alt=""><div><h3>${esc(t.Title)}</h3><p>${esc(t.Text)}</p></div></a>`).join('')}</div></section>
@@ -325,7 +323,7 @@ const start=d=>{
   'Contact':()=>{const c=d.contact;return `<h2 class="big">${esc(c.name)}</h2><div class="vb">${esc(c.role)}</div><div class="con"><div><p>${esc(c.address)}\n${esc(c.korean)}</p>${c.space?`<h3 class="lab">Research Space</h3><p style="margin-top:0">${esc(c.space)}</p>`:''}${box(`<b>PHONE</b> ${esc(c.phone)}`,'tel')}${box(`<b>E-MAIL</b> ${esc(c.email)}`,'mail')}</div><a class="map" href="${url(H.map)}">${slot('map')}</a></div>${pic(c.photo,'building','wide')}`},
  };
  const sub=t=>{const P=d.pages[t]||{},m=of(t),b=d.banners[m.label];
-  return `<div class="sub"><div><small>Korea University</small><b>${esc(m.label)}</b><strong>${esc(name)}</strong><em>${amp(lab)}</em><p>${esc(b.text)}</p></div>${pic(b.photo,b.need)}</div>
+  return `<div class="sub"><div><small>Korea University</small><b>${esc(m.label)}</b><strong>${esc(name)}</strong><em>${amp(H.heading)}</em><p>${esc(b.text)}</p></div>${pic(b.photo,b.need)}</div>
   <div class="wrap page"><h1>${esc(t)}</h1><p class="crumb">${esc(m.label===t?'Home':m.label)} &gt; ${esc(t)}</p>${V[t](P)}</div>`};
  const post=i=>{const g=d.gallery[i];return `<div class="wrap"><article class="post"><h1>${esc(g.Caption)}</h1><small>Date: ${esc(g.Date||'날짜 필요')}</small><img src="${esc(g.Photo)}" alt="${esc(g.Caption)}"><a class="link back" href="#gallery">Gallery</a></article></div>`};
 

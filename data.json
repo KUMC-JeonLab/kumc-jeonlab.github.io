@@ -1,7 +1,7 @@
 {
  "home": {
-  "title": "Jeon Lab | Aging Research and Technology",
-  "heading": "Laboratory of Aging Research and Technology",
+  "title": "ART Lab | Aging Research & Technology",
+  "heading": "Laboratory of Aging Research & Technology",
   "mission": "We aim to find and develop ways to remove the factors that induce cellular senescence, and to use them to treat age-related diseases.",
   "banner": "img/banner.jpg",
   "topics": [
@@ -909,7 +909,7 @@
  ],
  "banners": {
   "Research": {
-   "text": "Research Topics\nof Jeon Lab",
+   "text": "Research Topics\nof ART Lab",
    "photo": "img/banner_lab.jpg",
    "need": "banner"
   },
@@ -919,22 +919,22 @@
    "need": "banner"
   },
   "People": {
-   "text": "People of\nJeon Lab",
+   "text": "People of\nART Lab",
    "photo": "",
    "need": "banner"
   },
   "News": {
-   "text": "News of\nJeon Lab",
+   "text": "News of\nART Lab",
    "photo": "",
    "need": "banner"
   },
   "Gallery": {
-   "text": "Photos of\nJeon Lab",
+   "text": "Photos of\nART Lab",
    "photo": "",
    "need": "banner"
   },
   "Jobs": {
-   "text": "Join\nJeon Lab",
+   "text": "Join\nART Lab",
    "photo": "",
    "need": "banner"
   },
