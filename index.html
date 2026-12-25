@@ -12,9 +12,12 @@
 <meta property="og:url" content="https://kumc-jeonlab.github.io/">
 <meta property="og:image" content="https://kumc-jeonlab.github.io/img/banner.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/favicon.png" sizes="48x48">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 /* 사이트의 붉은색은 아래 --ac 한 곳에서만 바꾼다 (지금은 로고와 같은 색) */
@@ -25,8 +28,15 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Noto Sans KR",Inte
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a,button{touch-action:manipulation}
 h1,h2,h3,h4,p,ul,figure{margin:0;padding:0}
+/* titles and short text are set in lines of similar length, so no word is left alone on the last line */
+.page h1,.post h1,.hero h2,.pub h3,.pub p,.lead h3,.txt h3,.txt p,.cards p,.six h2,.box span,.vb,.row span{text-wrap:balance}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+main:focus{outline:0}
+/* keyboard: the first Tab shows a link that jumps past the menu */
+.skip{position:absolute;left:14px;top:-80px;z-index:30;padding:10px 18px;border-radius:8px;background:var(--ac);color:#fff;font-weight:600}
+.skip:focus{top:10px}
 .wrap{max-width:1920px;margin:0 auto;padding:0 var(--pad)}
 
 /* fixed menu, one full-width dropdown */
@@ -61,11 +71,16 @@ nav>div:hover .top::after{opacity:1}
 .hero h1{margin-top:12px;font-size:clamp(38px,3.6vw,66px);font-weight:900;letter-spacing:-.03em;line-height:1.05;text-transform:uppercase}
 .hero h1 b{color:var(--ac);font-weight:900}
 .hero h2{margin-top:10px;font-size:clamp(13px,1.02vw,19px);font-weight:400;letter-spacing:.09em;text-transform:uppercase;line-height:1.4}
-.hero .des{margin-top:clamp(18px,2vw,36px);max-width:36em;min-height:4.8em;font-size:clamp(14px,.95vw,17px);font-weight:600;line-height:1.6}
+.hero .des{margin-top:clamp(18px,2vw,36px);max-width:36em;min-height:4.8em;font-size:clamp(14px,.95vw,17px);font-weight:600;line-height:1.6;text-wrap:balance}
 .hero ul{list-style:none;margin-top:clamp(8px,1vw,18px)}
 .hero li button{display:flex;align-items:baseline;gap:11px;padding:4px 0;font-size:clamp(14px,.85vw,16px)}
-.hero li span{font-size:1.35em;font-weight:600;color:#7b7974;font-variant-numeric:tabular-nums}
+.hero li span{font-size:1.35em;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
 .hero li .on{font-weight:700}.hero li .on span,.hero li button:hover span{color:var(--ac);font-weight:700}
+/* pause and play for the banner, which changes by itself */
+.pp{position:absolute;right:max(16px,2%);bottom:max(16px,3.2%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(0,0,0,.09);display:grid;place-items:center;color:var(--ink)}
+.pp:hover{color:var(--ac)}
+.pp svg{width:14px;height:14px;fill:currentColor}
+.pp .i2,.pp.off .i1{display:none}.pp.off .i2{display:inline}
 .btn:hover{background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2))}
 
 /* sections and cards */
@@ -78,7 +93,8 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .cards .card>div{padding:20px 20px 22px}
 .cards h3{font-size:16px;font-weight:700;color:var(--ac)}
 .cards p{margin-top:5px;font-size:14px;line-height:1.55}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;margin-top:26px;padding:2px 2px 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+/* the row keeps the same 16px gutter on both sides, so card edges and shadows are not cut off */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;margin:18px -16px 0;padding:10px 16px 30px;scroll-padding-inline:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail .card{scroll-snap-align:start;position:relative}
 .rail .fig,.pick .fig{aspect-ratio:16/9;width:100%;object-fit:cover}
@@ -93,14 +109,14 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .txt p{font-size:13.5px;line-height:1.5}
 .txt .j{margin-top:auto;padding-top:10px}
 .j i{color:var(--ac);font-weight:700}
-.dots{display:flex;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.dots{display:flex;justify-content:center;flex-wrap:wrap}
 .dots button{width:24px;height:24px;display:grid;place-items:center}
 .dots button::before{content:"";width:9px;height:9px;border-radius:9px;background:#d6d3d0;transition:width .2s}
 .dots .on::before{width:22px;background:var(--ac)}
 .more{display:block;margin:22px 8px 0;padding:0 26px;height:48px;line-height:48px;border-radius:10px;background:#f1f2f4;color:var(--ac);text-align:right;font-size:15px;font-weight:600}
 .more:hover{background:#e8eaec}
 .two{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:46px}
-.two .rail{grid-auto-columns:calc((100% - 18px)/2);gap:18px;margin-top:22px}
+.two .rail{grid-auto-columns:calc((100% - 18px)/2);gap:18px;margin-top:14px}
 .read{margin-top:auto;padding-top:14px;color:var(--ac);font-size:13px;font-weight:600}
 .news{display:grid;gap:15px;align-content:start;margin-top:24px}
 .item{flex-direction:row;gap:20px;align-items:center;padding:20px 24px}
@@ -131,12 +147,14 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .mem h4{margin:20px 0 6px;font-size:18px;font-weight:600}
 .box{display:flex;gap:14px;align-items:center;min-height:52px;padding:11px 18px;border-radius:11px;background:var(--fill)}
 .box svg{flex:none;width:18px;height:18px;fill:none;stroke:#55534e;stroke-width:1.7}
-.box+.box{margin-top:8px}.box.no{color:#77756f}
+.box+.box{margin-top:8px}.box.no{color:var(--sub)}
 .link{color:var(--ac);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
 .btn{display:block;height:46px;line-height:46px;border-radius:10px;background:var(--ac);color:#fff;text-align:center;font-size:15px;font-weight:500}
 .half{max-width:50%;margin-left:auto}
 .pub{display:grid;grid-template-columns:min(25%,360px) minmax(0,1fr);gap:46px;padding:26px 0}
 .pub img{aspect-ratio:16/9;width:100%;object-fit:cover}
+.pub>div{max-width:43em}
 .pub h3{font-size:18px;line-height:1.45;font-weight:600;color:var(--dark)}
 .pub p{margin-top:8px;font-size:15px}
 .pub .j{margin-top:18px}
@@ -145,7 +163,7 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .six .card{border-radius:10px;font-family:inherit}
 .six img{aspect-ratio:16/9;width:100%;object-fit:cover}
 .six .card>div:last-child{padding:10px 12px 14px;font-size:14px;line-height:1.5}
-.six h3{font-size:15px;font-weight:500;line-height:1.45;color:var(--dark)}
+.six h2{font-size:15px;font-weight:500;line-height:1.45;color:var(--dark)}
 .six small{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
 .pi{display:grid;grid-template-columns:minmax(0,30.4%) minmax(0,1fr);gap:48px;align-items:end}
 .pi img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0;border-radius:12px}
@@ -156,10 +174,15 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--line);font-size:18px}
 .row b{font-weight:600}
 .row span{font-weight:500}
-.wk{padding:7px 0 7px 22px;position:relative;line-height:1.75}
+.wk{padding:7px 0 7px 22px;position:relative;line-height:1.75;max-width:37em;text-wrap:balance}
 .wk::before{content:"";position:absolute;left:4px;top:18px;width:6px;height:6px;border-radius:6px;background:var(--ink)}
 .wk i{color:var(--ac);font-weight:600}.wk a:hover{color:var(--ac)}
+.sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 46px}
 .list{margin-top:14px}
+.pat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 46px;padding:22px 0;border-bottom:1px solid var(--line);line-height:1.7}
+.pat>div{max-width:34em;text-wrap:balance}
+.pat>div:first-child{font-size:17px;font-weight:500}
+.pat>div+div{font-size:15px;color:var(--sub)}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px;margin-top:26px}
 .tri img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .tri b{display:block;margin-top:10px;font-weight:600;text-align:center}
@@ -167,12 +190,22 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .frame h3{font-size:19px;font-weight:700;color:var(--ac)}
 .frame p{margin-top:12px;font-size:15.5px;line-height:1.7}
 .frame>img{margin:26px auto 4px;max-height:560px}
+/* long text stays under 80 characters a line: the summary on the left, the explanation on the right */
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 84px;align-items:baseline}
+.lead .tx{grid-column:2}
+.lead p{max-width:38em;text-wrap:pretty}
+.lead p:first-child{margin-top:0}
+.lead>img{grid-column:1/-1;justify-self:center;width:min(100%,996px);aspect-ratio:auto 16/9;object-fit:contain;margin-inline:0}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.frame.mini{text-align:center}
+.frame.mini{text-align:center;container-type:inline-size}
 .frame.mini>.ph{width:100%;max-height:none;aspect-ratio:16/8.4;margin:16px 0 0;border-radius:8px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
-.pair>div{border:1px solid #f0f0ee;border-radius:12px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.04);font-size:14px;color:#77756f}
-.pair b{display:block;margin-bottom:10px;border-radius:20px;background:var(--ac);color:#fff;font-size:13.5px;font-weight:600;line-height:30px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;text-align:left}
+.pair>div{padding:0 22px;border-left:1px solid var(--line);font-size:14.5px;line-height:1.65}
+.pair>div:first-child{padding-left:0;border-left:0}
+.pair b{display:block;margin-bottom:4px;font-size:13.5px;font-weight:700;color:var(--ac)}
+.pair.todo>div{color:var(--sub)}
+/* in a narrow box the two items go one above the other */
+@container (max-width:500px){.pair{grid-template-columns:minmax(0,1fr)}.pair>div,.pair>div:first-child{padding:0;border-left:0}.pair>div+div{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}}
 .con{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px;align-items:end;margin-top:20px}
 .con .box:first-of-type{margin-top:26px}
 .map{display:block;height:360px;border-radius:12px;overflow:hidden}.map img{width:100%;height:100%;object-fit:cover}
@@ -182,7 +215,7 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .post{max-width:1210px;margin:0 auto;padding-top:90px}
 .post h1{font-size:36px;font-weight:700;line-height:1.35}
 .post small{display:block;margin:10px 0 34px;font-size:15px;color:var(--sub)}
-.post img{width:100%;border-radius:12px}
+.post img{width:auto;height:auto;max-height:max(520px,calc(100vh - 300px));border-radius:12px}
 .center{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 64px;align-items:start;padding:44px 48px 40px}
 .center h3{font-size:24px;line-height:1.35;text-wrap:balance}
 .center p{margin-top:14px;font-size:17px;line-height:1.75}
@@ -194,9 +227,10 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .facts>div:last-child{border-bottom:0;padding-bottom:0}
 .facts b{color:var(--ac);font-weight:700}
 .ln{display:block;text-wrap:balance}.nb{white-space:nowrap}
-.job{margin-top:22px;max-width:62em;line-height:1.75;white-space:pre-line}
+.job{margin-top:22px;max-width:36em;line-height:1.75;white-space:pre-line;text-wrap:balance}
 .draft{display:inline-block;padding:0 10px;border:1px solid var(--ac);border-radius:4px;color:var(--ac);font-size:13px;line-height:22px;vertical-align:middle}
 .copy{display:grid;grid-template-columns:minmax(0,420px) 170px;gap:12px;align-items:center;margin-top:20px}
+.note{margin-top:10px;min-height:1.6em;font-size:14px;color:var(--sub)}
 .back{display:inline-block;margin-top:34px}
 footer{margin-top:130px;background:#f7f7f5;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px 60px;flex-wrap:wrap;padding-block:32px}
@@ -214,6 +248,7 @@ footer .aff{display:inline-block;margin-top:14px}
  .center .go img{order:-1;width:min(100%,300px);margin-bottom:24px}.center .go .btn{order:9;margin-top:30px;width:min(100%,320px)}
  .facts{margin-top:30px}
 }
+@media(max-width:1000px){.lead{display:block}.lead p:first-child{margin-top:12px}.lead>img{margin-inline:auto}.sel{display:block}}
 @media(max-width:900px){.center p{font-size:16px}.facts>div{grid-template-columns:150px minmax(0,1fr);gap:4px 24px}}
 @media(max-width:900px){
  :root{--pad:24px;--bar:58px}
@@ -221,12 +256,13 @@ footer .aff{display:inline-block;margin-top:14px}
  #burger{display:grid;place-items:center;width:44px;height:44px}
  #burger i,#burger i::before,#burger i::after{display:block;width:22px;height:2px;background:var(--ink);content:"";position:relative}
  #burger i::before{position:absolute;top:-7px}#burger i::after{position:absolute;top:7px}
- nav{display:none;position:absolute;left:0;right:0;margin:0;top:var(--bar);max-height:calc(100vh - var(--bar));overflow:auto;background:#fff;padding:8px 24px 24px;box-shadow:0 14px 24px rgba(0,0,0,.1)}
+ nav{display:none;position:absolute;left:0;right:0;margin:0;top:var(--bar);max-height:calc(100vh - var(--bar));max-height:calc(100dvh - var(--bar));overflow:auto;overscroll-behavior:contain;background:#fff;padding:8px 24px 24px;box-shadow:0 14px 24px rgba(0,0,0,.1)}
  nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
  nav>div{text-align:left;white-space:normal}nav .home{grid-column:1/-1}nav [data-m=People]{min-width:0}.drop a{height:auto;line-height:20px;padding:10px 0}
  nav .top{height:44px;line-height:44px}
  .drop{position:static;height:auto;padding:0;visibility:visible;opacity:1}
  .rail{grid-auto-columns:calc((100% - 22px)/2)}
+ .pat{grid-template-columns:minmax(0,1fr)}
  .two{grid-template-columns:minmax(0,1fr);gap:10px}
  .cards,.tri{gap:14px}.cards .card>div{padding:14px}
  .mem,.con{grid-template-columns:minmax(0,1fr)}
@@ -239,6 +275,7 @@ footer .aff{display:inline-block;margin-top:14px}
  .hero img,.hero img.part{inset:0 0 auto;width:100%;height:62vw}
  .hero>div{position:static;transform:none;width:auto;padding:22px 24px 26px}
  .hero li button{padding:9px 0}
+ .pp{right:12px;bottom:auto;top:calc(62vw - 52px)}
 }
 @media(max-width:600px){
  :root{--pad:18px}.logo{left:15px}
@@ -252,15 +289,16 @@ footer .aff{display:inline-block;margin-top:14px}
  .pub{grid-template-columns:minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line)}.pub .ph{display:none}
  .row{grid-template-columns:minmax(0,1fr);gap:2px;font-size:16px;padding:16px 0}
  .six{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .frame{padding:20px 16px}.center{padding:28px 16px 26px}.center h3{font-size:21px}.center p{font-size:15.5px}.facts>div{grid-template-columns:minmax(0,1fr);padding:18px 0;font-size:15.5px}.map{height:240px}.item{padding:16px;gap:16px}
+ .frame{padding:20px 16px}.pair{grid-template-columns:minmax(0,1fr)}.pair>div,.pair>div:first-child{padding:0;border-left:0}.pair>div+div{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.center{padding:28px 16px 26px}.center h3{font-size:21px}.center p{font-size:15.5px}.facts>div{grid-template-columns:minmax(0,1fr);padding:18px 0;font-size:15.5px}.map{height:240px}.item{padding:16px;gap:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .mem article.nophoto{grid-template-columns:1fr}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="#home"><img src="img/lab_logo.svg" alt="ART Lab" width="151" height="38"></a><nav id="nav"></nav><button id="burger" aria-label="Menu" aria-expanded="false"><i></i></button></div></header>
-<main id="main"><p class="wrap" style="padding-top:60px">Loading</p></main>
+<a class="skip" href="#main">Skip to main content</a>
+<header><div class="bar"><a class="logo" href="#home" translate="no"><img src="img/lab_logo.svg" alt="ART Lab" width="151" height="38"></a><nav id="nav"></nav><button type="button" id="burger" aria-label="Menu" aria-expanded="false"><i></i></button></div></header>
+<main id="main" tabindex="-1"><p class="wrap" style="padding-top:60px">Loading…</p></main>
 <footer><div class="wrap" id="foot"></div></footer>
 <script>
 {
@@ -273,21 +311,27 @@ const mail=s=>s.replace(/[\w.]+@[\w.]+\w/g,m=>`<a class="link" href="mailto:${m}
 const rich=s=>mail(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>'));
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const url=u=>/^https?:/.test(u||'')?esc(u):'';
-const pi=s=>esc(s).replace(/Jeon OH?\b/g,'<b>$&</b>');
+// 저자 이름(Kim JY, Jeon OH)은 성과 머리글자 사이에서 줄이 바뀌지 않게 한다
+const pi=s=>esc(s).replace(/\p{Lu}[\p{L}'’-]* \p{Lu}{1,3}(?![\p{L}\d])/gu,'<span class="nb">$&</span>').replace(/Jeon OH?\b/g,'<b>$&</b>');
 const PH={paper_figure:'논문 대표 그림 자리',news_photo:'기사 사진 자리',activity_photo:'연구실 활동 사진 자리',research_figure:'연구 그림 자리',banner:'배너 사진 자리',building:'의과대학 본관 사진 자리',map:'Google 지도에서 위치 보기',person:'인물 사진 자리'};
-const slot=(k,c='')=>`<img class="ph ${c}" src="img/placeholder/${esc(k)}.png" alt="${esc(PH[k]||'')}" loading="lazy">`;
-const pic=(src,need,c='',alt='')=>src?`<img class="${c}" src="${esc(src)}" alt="${esc(alt)}">`:slot(need,c);
+// MDM2-p53, age-related처럼 붙임표로 이은 말은 줄 끝에서 끊기지 않게 한다 (tag 안은 건드리지 않는다)
+const hy=s=>s.replace(/(<[^>]+>)|[A-Za-z0-9]+(?:[-–][A-Za-z0-9]+)+/g,(m,tag)=>tag||m.length>28?m:`<span class="nb">${m}</span>`);
+// 한국어 글에는 lang="ko"를 붙여 화면 낭독기가 한국어로 읽게 한다
+const ko=s=>/[\u3131-\u318e\uac00-\ud7a3]/.test(s||'')?' lang="ko"':'';
+const slot=(k,c='')=>`<img class="ph ${c}" src="img/placeholder/${esc(k)}.png" alt="${esc(PH[k]||'')}" lang="ko" loading="lazy">`;
+// 사진은 화면 가까이 왔을 때 불러온다. 맨 위에 바로 보이는 사진(top)만 처음부터 불러온다
+const pic=(src,need,c='',alt='',top)=>src?`<img class="${c}" src="${esc(src)}" alt="${esc(alt)}"${ko(alt)}${top?'':' loading="lazy"'}>`:slot(need,c);
 const groups=(a,k)=>a.reduce((m,x)=>(m.has(x[k])?m.get(x[k]).push(x):m.set(x[k],[x]),m),new Map());
 const ic={doc:'<path d="M3 3h12v12H3zM3 7h12M6 11h6"/>',tel:'<path d="M4 2l3 .5L8 6 6 7.500a9 9 0 0 0 4.500 4.500L12 10l3.500 1 .5 3c-7 2-14-5-12-12z"/>',mail:'<path d="M2 4h14v10H2zM2 5l7 5 7-5"/>'};
 const box=(t,i='doc',c='')=>`<div class="box ${c}"><svg viewBox="0 0 18 18" aria-hidden="true">${ic[i]}</svg><span>${t}</span></div>`;
-const need=t=>box(esc(t),'doc','no');
+const need=t=>box(`<span lang="ko">${esc(t)}</span>`,'doc','no');
 const sec=t=>`<h2 class="sec">${esc(t)}</h2>`;
-const slider=(id,cards)=>`<div class="rail" id="${id}" tabindex="0" role="region" aria-label="${id}">${cards}</div><div class="dots" data-for="${id}"></div>`;
+const slider=(id,label,cards)=>`<div class="rail" id="${id}" tabindex="0" role="region" aria-label="${esc(label)}">${cards}</div><div class="dots" data-for="${id}"></div>`;
 
 const block=b=>({
- h2:()=>`<div class="grp">${sec(b[1])}</div>`,h3:()=>`<h3 class="lab">${rich(b[1])}</h3>`,p:()=>`<p style="margin-top:14px;white-space:pre-line">${rich(b[1])}</p>`,
- li:()=>{const m=b[1].match(/^\*\*(.+?)\*\*\s*(.*)$/);return m?`<div class="row"><b>${esc(m[1])}</b><span>${rich(m[2])}</span></div>`:`<div class="wk">${url(b[2])?`<a href="${url(b[2])}">${rich(b[1])}</a>`:rich(b[1])}</div>`},
- patent:()=>`<div class="wk">${esc(b[1])}<br><span style="font-size:15px;color:var(--sub)">${pi(b[2])} (${esc(b[3])})</span></div>`
+ h2:()=>`<div class="grp">${sec(b[1])}</div>`,h3:()=>`<h3 class="lab">${rich(b[1])}</h3>`,p:()=>`<p style="margin-top:14px;max-width:36em;white-space:pre-line">${rich(b[1])}</p>`,
+ li:()=>{const m=b[1].match(/^\*\*(.+?)\*\*\s*(.*)$/);return m?`<div class="row"><b>${esc(m[1])}</b><span>${rich(m[2])}</span></div>`:`<div class="wk">${url(b[2])?`<a href="${url(b[2])}">${hy(rich(b[1]))}</a>`:hy(rich(b[1]))}</div>`},
+ patent:()=>`<div class="pat"><div>${hy(esc(b[1]))}</div><div>${pi(b[2])} (${esc(b[3])})</div></div>`
 }[b[0]]||(()=>''))();
 
 const start=d=>{
@@ -306,76 +350,100 @@ const start=d=>{
  // Contact 페이지의 Research Space에서 호실이 적힌 줄만 가져와 주소에 더한다
  const room=(d.contact.space||'').split('\n').find(x=>/^Room /.test(x))||'',addr=H.contact[0].split('\n');
  if(room)addr.splice(1,0,room.replace(/, Korea University.*/,''));
- $('#foot').innerHTML=`<div><a class="mark" href="#home"><img src="img/lab_logo.svg" alt="${esc(name)}"></a><p>${esc(H.heading)}\nSince 2020</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(addr.join('\n'))}</p><p>${mail(esc(H.contact[1]))}\n<a class="link" href="#contact">Contact and Location</a></p>`;
+ $('#foot').innerHTML=`<div><a class="mark" href="#home" translate="no"><img src="img/lab_logo.svg" alt="${esc(name)}"></a><p>${esc(H.heading)}\nSince 2020</p>${center&&url(center.link)?`<a class="aff" href="${url(center.link)}">${/myokine/i.test(center.name)?`<img src="img/center_logo.png" alt="${esc(center.name)}" width="220">`:esc(center.name)}</a>`:''}</div><p>${esc(addr.join('\n'))}</p><p>${mail(esc(H.contact[1]))}\n<a class="link" href="#contact">Contact and Location</a></p>`;
 
- const pubCard=p=>`<a class="card" href="${url(p.Link)}">${pic(p.Figure,'paper_figure','fig')}<span class="yr">${esc(p.Year)}</span><div class="txt"><h3>${esc(p.Title)}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}</p></div></a>`;
- const shot=(g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','fig',g.Caption)}<div class="txt"><h3>${esc(g.Caption)}</h3><span class="read">Read More →</span></div></a>`;
+ const pubCard=p=>`<a class="card" href="${url(p.Link)}">${pic(p.Figure,'paper_figure','fig')}<span class="yr">${esc(p.Year)}</span><div class="txt"><h3>${hy(esc(p.Title))}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}</p></div></a>`;
+ const shot=(g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','fig',g.Caption)}<div class="txt"><h3${ko(g.Caption)}>${esc(g.Caption)}</h3><span class="read">View Photo</span></div></a>`;
  const newsItem=n=>{const [y,m,dd]=(n.Date||'').split('-'),u=url(n.Link);
-  const inner=`<span class="date">${y?`${dd}<small>${y}.${m}</small>`:'<small>날짜<br>필요</small>'}</span><div><h3>${esc(n.Title)}</h3><p>${esc([n.Category,n.Source].filter(Boolean).join(', '))}</p></div>`;
+  const inner=`<span class="date">${y?`${dd}<small>${y}.${m}</small>`:'<small lang="ko">날짜<br>필요</small>'}</span><div><h3${ko(n.Title)}>${esc(n.Title)}</h3><p>${[esc(n.Category),n.Source&&`<span${ko(n.Source)}>${esc(n.Source)}</span>`].filter(Boolean).join(', ')}</p></div>`;
   return u?`<a class="card item" href="${u}">${inner}</a>`:`<div class="card item">${inner}</div>`};
 
- const home=()=>`<div class="hero"><img class="on" src="${esc(H.banner)}" alt="">${H.topics.map(t=>`<img class="part" src="${esc(t.Image)}" alt="">`).join('')}
- <div><p class="wel">Welcome to</p><h1><b>${esc(n1)}</b> ${esc(n2.join(' '))}</h1><h2>${amp(H.heading)}</h2><p class="des">${esc(H.mission)}</p>
- <ul>${H.topics.map((t,i)=>`<li><button type="button" data-i="${i+1}"><span>0${i+1}</span>${esc(t.Title)}</button></li>`).join('')}</ul></div></div>
+ const home=()=>`<div class="hero"><img class="on" src="${esc(H.banner)}" alt="" fetchpriority="high">${H.topics.map(t=>`<img class="part" src="${esc(t.Image)}" alt="">`).join('')}
+ <div><p class="wel">Welcome to</p><h1 translate="no"><b>${esc(n1)}</b> ${esc(n2.join(' '))}</h1><h2>${amp(H.heading)}</h2><p class="des">${hy(esc(H.mission))}</p>
+ <ul>${H.topics.map((t,i)=>`<li><button type="button" data-i="${i+1}"><span>0${i+1}</span>${esc(t.Title)}</button></li>`).join('')}</ul></div>${still?'':'<button type="button" class="pp" id="pause" aria-label="Pause slideshow"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i1" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/><path class="i2" d="M3 1l9.5 6L3 13z"/></svg></button>'}</div>
  <div class="wrap">
- <section>${sec(S[0])}<div class="cards">${H.topics.map(t=>`<a class="card" href="#research"><img src="${esc(t.Image)}" alt=""><div><h3>${esc(t.Title)}</h3><p>${esc(t.Text)}</p></div></a>`).join('')}</div></section>
- <section>${sec(S[1])}${slider('publications',d.publications.slice(0,15).map(pubCard).join(''))}<a class="more" href="#publications">More Publications →</a></section>
- <section>${sec(S[2])}<div class="two"><div>${slider('photos',(homePhotos.length?homePhotos.map(i=>shot(d.gallery[i],i)):Array(4).fill(`<div class="card">${slot('activity_photo','fig')}<div class="txt"><h3>사진 제목 필요</h3></div></div>`)).join(''))}</div><div class="news">${d.news.slice(0,4).map(newsItem).join('')}</div></div></section></div>`;
+ <section>${sec(S[0])}<div class="cards">${H.topics.map(t=>`<a class="card" href="#research"><img src="${esc(t.Image)}" alt=""><div><h3>${esc(t.Title)}</h3><p>${hy(esc(t.Text))}</p></div></a>`).join('')}</div></section>
+ <section>${sec(S[1])}${slider('publications',S[1],d.publications.slice(0,15).map(pubCard).join(''))}<a class="more" href="#publications">More Publications →</a></section>
+ <section>${sec(S[2])}<div class="two"><div>${slider('photos','Photos',(homePhotos.length?homePhotos.map(i=>shot(d.gallery[i],i)):Array(4).fill(`<div class="card">${slot('activity_photo','fig')}<div class="txt"><h3 lang="ko">사진 제목 필요</h3></div></div>`)).join(''))}</div><div class="news">${d.news.slice(0,4).map(newsItem).join('')}</div></div></section></div>`;
 
  const V={
   'Principal Investigator':P=>{const [nm,role,link,...rest]=P.body,[r,...aff]=role[1].replace(/\*\*/g,'').split('\n');
-   return `<div class="pi">${pic(P.photo,'person','',nm[1])}<div><h2 class="big">${esc(nm[1])}</h2><div class="vb">${esc(r)}</div><p>${esc(aff.join('\n'))}\n${esc(d.contact.address)}</p><p style="margin-top:8px"><a class="link" href="${url(link[2])}">${esc(link[1])}</a></p><a class="btn" href="#contact">Contact Information</a></div></div>${rest.map(b=>block(b[0]==='h3'?['h2',b[1]]:b)).join('')}`},
-  'Members':()=>[...groups(d.members,'Group')].map(([g,a])=>`<div class="grp">${sec(g+(a.length>1&&!/staff$/i.test(g)?'s':''))}<div class="mem">${a.map(m=>`<article>${pic(m.Photo,'person','',m.Name)}<div><h3>${esc(m.Name)}</h3><div class="vb">${esc(m.Position)} (${esc(m.Period)})</div>${m.Field?`<h4>Research Field</h4>${box(esc(m.Field))}`:''}<h4>Contact</h4><b style="font-weight:600">Email</b> ${esc(m.Email)}</div></article>`).join('')}</div></div>`).join(''),
+   return `<div class="pi">${pic(P.photo,'person','',nm[1],1)}<div><h2 class="big">${esc(nm[1])}</h2><div class="vb">${esc(r)}</div><p>${esc(aff.join('\n'))}\n${esc(d.contact.address)}</p><p style="margin-top:8px"><a class="link" href="${url(link[2])}">${esc(link[1])}</a></p><a class="btn" href="#contact">Contact Information</a></div></div>${rest.map(b=>block(b[0]==='h3'?['h2',b[1]]:b)).join('')}`},
+  'Members':()=>[...groups(d.members,'Group')].map(([g,a])=>`<div class="grp">${sec(g+(a.length>1&&!/staff$/i.test(g)?'s':''))}<div class="mem">${a.map(m=>`<article>${pic(m.Photo,'person','',m.Name)}<div><h3${ko(m.Name)}>${esc(m.Name)}</h3><div class="vb">${esc(m.Position)} (${esc(m.Period)})</div>${m.Field?`<h4>Research Field</h4>${box(esc(m.Field))}`:''}<h4>Contact</h4><b style="font-weight:600">Email</b> ${esc(m.Email)}</div></article>`).join('')}</div></div>`).join(''),
   'Alumni':()=>`<div class="grp">${sec('Alumni')}<div class="mem">${d.alumni.map(m=>`<article class="nophoto"><div><h3>${esc(m.Name)}</h3><div class="vb">${esc(m.Period)}</div><h4>Research Field</h4>${box(esc(m.Field))}<h4>Current Position</h4>${m.Now?box(esc(m.Now)):need('현재 소속 필요')}</div></article>`).join('')}</div></div>`,
-  'Research':P=>{const frame=(t,a)=>`<div class="frame"><h3>${esc(t)}</h3>${a.map(b=>b[0]==='img'?`<img src="${esc(b[1])}" alt="">`:`<p>${rich(b[1])}</p>`).join('')}</div>`;
-   const mini=x=>`<div class="frame mini"><h3>${esc(x.Title)}</h3>${pic(x.Figure,'research_figure')}<div class="pair"><div><b>Main research</b>${esc(x.Main)}</div><div><b>Key technologies</b>${esc(x.Key)}</div></div></div>`;
+  'Research':P=>{
+   // 요약 문장은 왼쪽, 설명 문단은 오른쪽 칸(tx)에 묶는다. 그림은 Notion에 넣은 순서대로 칸 전체 폭에 나온다
+   const frame=(t,a,fig)=>{let h='',open=false;
+    a.forEach(b=>{const im=b[0]==='img';if(im===open){h+=im?'</div>':'<div class="tx">';open=!im}
+     h+=im?`<img src="${esc(b[1])}" alt="${esc(b[2]||fig)}" loading="lazy">`:`<p>${hy(rich(b[1]))}</p>`});
+    return `<div class="frame lead"><h3>${hy(esc(t))}</h3>${h}${open?'</div>':''}</div>`};
+   const mini=x=>`<div class="frame mini"><h3${ko(x.Title)}>${esc(x.Title)}</h3>${pic(x.Figure,'research_figure','',x.Title)}<div class="pair${x===empty?' todo" lang="ko':''}"><div><b lang="en">Main research</b>${esc(x.Main)}</div><div><b lang="en">Key technologies</b>${esc(x.Key)}</div></div></div>`;
    const empty={Title:'세부 주제 제목',Main:'내용 필요',Key:'내용 필요'};
    const part=(t,i)=>{const own=d.details.filter(x=>x.Topic===t.Title);return `<div class="grp">${sec(`${i+1}. ${t.Title}`)}${frame(t.Text,t.Description.split('\n').filter(Boolean).map(p=>['p',p]))}<div class="duo">${(own.length?own:[empty,empty]).map(mini).join('')}</div></div>`};
-   return `<div class="grp">${sec('Research')}<div class="tri">${H.topics.map(t=>`<div><img src="${esc(t.Image)}" alt=""><b>${esc(t.Title)}</b></div>`).join('')}</div></div><div class="grp">${sec('Background')}${frame(P.intro,P.background)}</div>${H.topics.map(part).join('')}${P.selected.length?`<div class="grp">${sec('Selected Work')}<div class="list">${P.selected.map(block).join('')}</div></div>`:''}${center?`<div class="grp">${sec('Affiliated Center')}<div class="frame center"><div><h3>${esc(center.name)}</h3>${(center.text||'').split(/\n{2,}/).filter(x=>x.trim()).map(x=>`<p>${nb(x)}</p>`).join('')}</div><div class="go">${/myokine/i.test(center.name)?'<img src="img/center_logo_color.png" alt="" width="320" height="40">':''}${url(center.link)?`<a class="btn" href="${url(center.link)}">Visit the center website</a>`:''}</div>${(center.facts||[]).length?`<div class="facts">${center.facts.map(([k,v])=>`<div><b>${esc(k)}</b><div>${nb(v)}</div></div>`).join('')}</div>`:''}</div></div>`:''}`},
+   return `<div class="grp">${sec('Research')}<div class="tri">${H.topics.map(t=>`<div><img src="${esc(t.Image)}" alt=""><b>${esc(t.Title)}</b></div>`).join('')}</div></div><div class="grp">${sec('Background')}${frame(P.intro,P.background,'Research background figure')}</div>${H.topics.map(part).join('')}${P.selected.length?`<div class="grp">${sec('Selected Work')}<div class="list sel">${P.selected.map(block).join('')}</div></div>`:''}${center?`<div class="grp">${sec('Affiliated Center')}<div class="frame center"><div><h3>${esc(center.name)}</h3>${(center.text||'').split(/\n{2,}/).filter(x=>x.trim()).map(x=>`<p>${nb(x)}</p>`).join('')}</div><div class="go">${/myokine/i.test(center.name)?'<img src="img/center_logo_color.png" alt="" width="320" height="40">':''}${url(center.link)?`<a class="btn" href="${url(center.link)}">Visit the Center Website</a>`:''}</div>${(center.facts||[]).length?`<div class="facts">${center.facts.map(([k,v])=>`<div><b>${esc(k)}</b><div>${nb(v)}</div></div>`).join('')}</div>`:''}</div></div>`:''}`},
   'Publications':P=>{const y=[...groups(d.publications,'Year')],pick=d.publications.filter(p=>p.Selected);
-   return `<a class="btn half" href="${url(P.body[0][2])}">${esc(P.body[0][1])}</a>`+(pick.length?`<div class="grp">${sec('Selected Publications')}<div class="pick">${pick.map(pubCard).join('')}</div></div>`:'')+`<div class="grp">${sec('Publications by Year')}<div class="years"><button type="button" class="on" aria-pressed="true">All</button>${y.map(([k])=>`<button type="button" aria-pressed="false">${esc(k)}</button>`).join('')}</div></div>`+y.map(([k,a])=>`<div class="grp year" data-y="${esc(k)}"><h2 class="big">${esc(k)}</h2>${a.map(p=>`<article class="pub">${pic(p.Figure,'paper_figure')}<div><h3>${p.Order}. ${esc(p.Title)}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}${p.Type&&p.Type!=='Article'?` (${esc(p.Type)})`:''}${url(p.Link)?` <a class="link" href="${url(p.Link)}">Link</a>`:''}</p></div></article>`).join('')}</div>`).join('')},
+   return `<a class="btn half" href="${url(P.body[0][2])}">${esc(P.body[0][1])}</a>`+(pick.length?`<div class="grp">${sec('Selected Publications')}<div class="pick">${pick.map(pubCard).join('')}</div></div>`:'')+`<div class="grp">${sec('Publications by Year')}<div class="years"><button type="button" class="on" aria-pressed="true">All</button>${y.map(([k])=>`<button type="button" aria-pressed="false">${esc(k)}</button>`).join('')}</div></div>`+y.map(([k,a])=>`<div class="grp year" data-y="${esc(k)}"><h2 class="big">${esc(k)}</h2>${a.map(p=>`<article class="pub">${pic(p.Figure,'paper_figure')}<div><h3>${p.Order}. ${hy(esc(p.Title))}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}${p.Type&&p.Type!=='Article'?` (${esc(p.Type)})`:''}${url(p.Link)?` <a class="link" href="${url(p.Link)}" aria-label="Link: ${esc(p.Title)}">Link</a>`:''}</p></div></article>`).join('')}</div>`).join('')},
   'Patents':()=>[...groups(d.patents,'Year')].map(([y,a])=>block(['h2',y])+a.map(p=>block(['patent',p.Title,p.Inventors,p.Number])).join('')).join(''),
-  'News':()=>`<div class="six">${d.news.map(n=>{const u=url(n.Link),t=u?'a':'div';return `<${t} class="card"${u?` href="${u}"`:''}>${pic(n.Image,'news_photo')}<div><h3>${esc(n.Title)}</h3><small>${esc(n.Source||n.Category)}</small><small>${esc(n.Date.replace(/-/g,'/')||'날짜 필요')}</small></div></${t}>`}).join('')}</div>`,
-  'Gallery':()=>`<div class="six">${d.gallery.map((g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','',g.Caption)}<div><h3>${esc(g.Caption)}</h3><small>${esc(g.Date||'설명, 날짜 필요')}</small></div></a>`).join('')}</div>`,
+  'News':()=>`<div class="six">${d.news.map(n=>{const u=url(n.Link),t=u?'a':'div';return `<${t} class="card"${u?` href="${u}"`:''}>${pic(n.Image,'news_photo')}<div><h2${ko(n.Title)}>${esc(n.Title)}</h2><small${ko(n.Source||n.Category)}>${esc(n.Source||n.Category)}</small><small${n.Date?'':' lang="ko"'}>${esc(n.Date.replace(/-/g,'/')||'날짜 필요')}</small></div></${t}>`}).join('')}</div>`,
+  'Gallery':()=>`<div class="six">${d.gallery.map((g,i)=>`<a class="card" href="#gallery-${i+1}">${pic(g.Photo,'activity_photo','',g.Caption)}<div><h2${ko(g.Caption)}>${esc(g.Caption)}</h2><small${g.Date?'':' lang="ko"'}>${esc(g.Date||'설명, 날짜 필요')}</small></div></a>`).join('')}</div>`,
   'Jobs':()=>d.jobs.map(j=>`<div class="grp"><h2 class="sec">${esc(j.Position)}${j.Draft?' <small class="draft">Draft</small>':''}</h2><p class="job">${esc(j.Description)}</p><h3 class="lab">What We Look For</h3><div class="list">${j.Look.map(x=>`<div class="wk">${esc(x)}</div>`).join('')}</div></div>`).join('')
-    +`<div class="grp">${sec('Contact')}<p class="job">If you are interested in joining our lab, please send your CV and a short introduction to the address below.</p><div class="copy">${box(`<b>E-MAIL</b> <span id="addr">${esc(d.contact.email)}</span>`,'mail')}<button type="button" class="btn" id="copy">Copy Address</button></div></div>`,
-  'Contact':()=>{const c=d.contact;return `<h2 class="big">${esc(c.name)}</h2><div class="vb">${esc(c.role)}</div><div class="con"><div><p>${esc(c.address)}\n${esc(c.korean)}</p>${c.space?`<h3 class="lab">Research Space</h3><p style="margin-top:0">${esc(c.space)}</p>`:''}${box(`<b>PHONE</b> ${esc(c.phone)}`,'tel')}${box(`<b>E-MAIL</b> ${esc(c.email)}`,'mail')}</div><a class="map" href="${url(H.map)}">${slot('map')}</a></div>${pic(c.photo,'building','wide')}`},
+    +`<div class="grp">${sec('Contact')}<p class="job">If you are interested in joining our lab, please send your CV and a short introduction to the address below.</p><div class="copy">${box(`<b>E-MAIL</b> <span id="addr">${esc(d.contact.email)}</span>`,'mail')}<button type="button" class="btn" id="copy">Copy Address</button></div><p class="note" id="copied" role="status"></p></div>`,
+  'Contact':()=>{const c=d.contact;return `<h2 class="big">${esc(c.name)}</h2><div class="vb">${esc(c.role)}</div><div class="con"><div><p>${esc(c.address)}\n<span${ko(c.korean)}>${esc(c.korean)}</span></p>${c.space?`<h3 class="lab">Research Space</h3><p style="margin-top:0">${esc(c.space).split('\n').map(x=>`<span${ko(x)}>${x}</span>`).join('\n')}</p>`:''}${box(`<b>PHONE</b> ${esc(c.phone)}`,'tel')}${box(`<b>E-MAIL</b> ${esc(c.email)}`,'mail')}</div><a class="map" href="${url(H.map)}">${slot('map')}</a></div>${pic(c.photo,'building','wide')}`},
  };
  const sub=t=>{const P=d.pages[t]||{},m=of(t),b=d.banners[m.label];
-  return `<div class="sub"><div><small>Korea University</small><b>${esc(m.label)}</b><strong>${esc(name)}</strong><em>${amp(H.heading)}</em><p>${esc(b.text)}</p></div>${pic(b.photo,b.need)}</div>
+  return `<div class="sub"><div><small>Korea University</small><b>${esc(m.label)}</b><strong translate="no">${esc(name)}</strong><em>${amp(H.heading)}</em><p>${esc(b.text)}</p></div>${pic(b.photo,b.need,'','',1)}</div>
   <div class="wrap page"><h1>${esc(t)}</h1><p class="crumb">${esc(m.label===t?'Home':m.label)} &gt; ${esc(t)}</p>${V[t](P)}</div>`};
- const post=i=>{const g=d.gallery[i];return `<div class="wrap"><article class="post"><h1>${esc(g.Caption)}</h1><small>Date: ${esc(g.Date||'날짜 필요')}</small><img src="${esc(g.Photo)}" alt="${esc(g.Caption)}"><a class="link back" href="#gallery">Gallery</a></article></div>`};
+ const post=i=>{const g=d.gallery[i];return `<div class="wrap"><article class="post"><h1${ko(g.Caption)}>${esc(g.Caption)}</h1><small>Date: ${g.Date?esc(g.Date):'<span lang="ko">날짜 필요</span>'}</small><img src="${esc(g.Photo)}" alt="${esc(g.Caption)}"${ko(g.Caption)}><a class="link back" href="#gallery">Gallery</a></article></div>`};
 
+ // 점의 수는 카드 묶음의 수와 같다. 줄 양옆의 여백은 빼고 센다
  const dots=()=>$$('.dots').forEach(o=>{const r=$('#'+o.dataset.for);let n=0;
-  const build=()=>{n=Math.max(1,Math.round(r.scrollWidth/r.clientWidth));o.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Page ${i+1}"></button>`).join('');mark()};
+  const build=()=>{const pad=2*parseFloat(getComputedStyle(r).paddingLeft)||0;n=Math.max(1,Math.round((r.scrollWidth-pad)/(r.clientWidth-pad)));o.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Page ${i+1}"></button>`).join('');mark()};
   const mark=()=>{const i=Math.min(n-1,Math.round(r.scrollLeft/(r.scrollWidth-r.clientWidth||1)*(n-1)));[...o.children].forEach((b,k)=>b.classList.toggle('on',k===i))};
   const go=x=>r.scrollTo({left:x,behavior:still?'auto':'smooth'});
   o.onclick=e=>{const i=[...o.children].indexOf(e.target);if(i>=0)go(i*(r.scrollWidth-r.clientWidth)/(n-1||1))};
   r.onscroll=mark;r.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();go(r.scrollLeft+s*r.clientWidth)}};
   new ResizeObserver(build).observe(r)});
 
+ // 고른 연도는 주소에도 남긴다 (#publications-2024). 그 주소로 들어오면 같은 연도가 선택된다
  const years=()=>$$('.years button').forEach((b,_,all)=>b.onclick=()=>{const y=b.textContent;
   all.forEach(e=>{const on=e===b;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});
-  $$('.year').forEach(g=>g.hidden=y!=='All'&&g.dataset.y!==y)});
+  $$('.year').forEach(g=>g.hidden=y!=='All'&&g.dataset.y!==y);
+  try{history.replaceState(null,'',y==='All'?'#publications':'#publications-'+y)}catch(e){}});
 
+ // 배너는 6초마다 바뀐다. 글 위에 마우스를 올린 동안과 키보드로 배너 안을 선택한 동안은 멈추고, 일시정지 버튼으로 끄고 켤 수 있다
  let timer;
- const hero=()=>{clearInterval(timer);if(!$('.hero'))return;let cur=0;const im=$$('.hero img'),bt=$$('.hero li button'),n=im.length;
-  const set=i=>{cur=i;im.forEach((e,k)=>e.classList.toggle('on',k===i));bt.forEach((e,k)=>e.classList.toggle('on',k===i-1));$('.des').textContent=i?H.topics[i-1].Text:H.mission};
-  bt.forEach((b,k)=>b.onclick=()=>{clearInterval(timer);set(k+1)});
-  if(!still)timer=setInterval(()=>set((cur+1)%n),6000)};
+ const hero=()=>{clearInterval(timer);const h=$('.hero');if(!h)return;let cur=0,play=!still,over=false,inside=false;
+  const im=$$('.hero img'),bt=$$('.hero li button'),des=$('.des'),pp=$('#pause'),n=im.length;
+  const set=i=>{cur=i;im.forEach((e,k)=>e.classList.toggle('on',k===i));bt.forEach((e,k)=>{e.classList.toggle('on',k===i-1);k===i-1?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current')});des.innerHTML=hy(esc(i?H.topics[i-1].Text:H.mission))};
+  const run=()=>{clearInterval(timer);if(play&&!over&&!inside)timer=setInterval(()=>set((cur+1)%n),6000)};
+  const mode=on=>{play=on;des.setAttribute('aria-live',on?'off':'polite');if(pp){pp.classList.toggle('off',!on);pp.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow')}run()};
+  bt.forEach((b,k)=>b.onclick=()=>{mode(false);set(k+1)});
+  if(pp)pp.onclick=()=>{over=inside=false;mode(!play)};
+  const box=$('.hero>div');box.onpointerenter=()=>{over=true;run()};box.onpointerleave=()=>{over=false;run()};
+  h.addEventListener('focusin',()=>{inside=true;run()});h.addEventListener('focusout',()=>{inside=false;run()});
+  mode(play)};
 
- const copy=()=>{const b=$('#copy');if(b)b.onclick=()=>navigator.clipboard.writeText($('#addr').textContent).then(()=>{b.textContent='Copied'},()=>getSelection().selectAllChildren($('#addr')))};
+ // 복사 결과는 버튼 아래 줄에도 적어 화면 낭독기에 전달한다. 복사가 막힌 환경에서는 주소를 선택해 준다
+ const copy=()=>{const b=$('#copy'),a=$('#addr'),s=$('#copied');if(!b)return;let t;
+  b.onclick=()=>(navigator.clipboard?navigator.clipboard.writeText(a.textContent):Promise.reject()).then(
+   ()=>{b.textContent='Copied';s.textContent='Address copied.';clearTimeout(t);t=setTimeout(()=>{b.textContent='Copy Address';s.textContent=''},3000)},
+   ()=>{getSelection().selectAllChildren(a);s.textContent='The address is selected. Copy it with Ctrl+C or ⌘C.'})};
 
- const show=()=>{const [,k,i]=location.hash.match(/^#?(.*?)(?:-(\d+))?$/),t=page(k);
-  $('#main').innerHTML=t==='Gallery'&&d.gallery[i-1]?post(i-1):t?sub(t):home();
+ const show=()=>{const [,k,i]=location.hash.match(/^#?(.*?)(?:-(\d+))?$/),t=page(k),g=t==='Gallery'&&d.gallery[i-1];
+  $('#main').innerHTML=g?post(i-1):t?sub(t):home();
+  // 브라우저 탭과 방문 기록에서 화면을 구분할 수 있게 제목을 바꾼다
+  document.title=t?`${g?g.Caption:t} | ${name}`:H.title;
   $$('nav>div').forEach(e=>e.classList.toggle('on',t?e.dataset.m===of(t).label:e.className.includes('home')));
   $$('.drop a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#nav').classList.remove('open');$('header').classList.add('shut');$('#burger').setAttribute('aria-expanded','false');
   if(document.activeElement?.closest?.('nav'))document.activeElement.blur();
-  dots();years();hero();copy();scrollTo(0,0)};
+  dots();years();hero();copy();scrollTo(0,0);
+  if(t==='Publications'&&i)$$('.years button').find(b=>b.textContent===i)?.click()};
  addEventListener('hashchange',show);show();
 };
 $('#nav').onpointerenter=()=>$('header').classList.remove('shut');
+// 건너뛰기 링크: 주소(#)를 바꾸지 않고 본문으로 옮긴다
+$('.skip').onclick=e=>{e.preventDefault();$('#main').focus()};
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 fetch('data.json').then(r=>r.json()).then(start).catch(e=>{$('#main').innerHTML='<p class="wrap" style="padding-top:60px">The content file could not be loaded. Please reload the page.</p>';console.error(e)});
 }
