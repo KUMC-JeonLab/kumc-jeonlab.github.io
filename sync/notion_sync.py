@@ -285,11 +285,16 @@ def parse_research(blocks, photo):
     background = [["img", photo(image_url(b))] if b["type"] == "image" else ["p", styled(b)]
                   for b in section(parts, "Background")]
     selected = [["li", styled(b), next(iter(links(b)), "")] for b in section(parts, "Selected Work") if is_bullet(b)]
-    # 소속 센터: 링크가 걸린 줄이 이름, 나머지가 설명. 소제목 아래를 비우면 사이트에서 빠진다
-    about = [b for b in section(parts, "Affiliated Center") if b["type"] == "paragraph"]
-    center = next(({"name": text(b), "link": links(b)[0]} for b in about if links(b)), None)
-    if center:
-        center["text"] = "\n".join(text(b) for b in about if not links(b))
+    # 소속 센터: 링크가 걸린 첫 줄이 이름, 글이 설명, "제목: 내용" 목록이 아래의 칸이 된다.
+    # 소제목 아래를 비우면 사이트에서 빠진다
+    part = section(parts, "Affiliated Center")
+    head = next((b for b in part if b["type"] == "paragraph" and links(b)), None)
+    center = None
+    if head:
+        facts = [text(b).partition(":") for b in part if is_bullet(b)]
+        center = {"name": text(head), "link": links(head)[0],
+                  "text": "\n".join(text(b) for b in part if b["type"] == "paragraph" and b is not head),
+                  "facts": [[k.strip(), v.strip()] if v.strip() else ["", (k + colon).strip()] for k, colon, v in facts]}
     if not intro or not background:
         raise PartError("소개 문장 또는 Background 내용이 없습니다")
     return {"intro": intro, "background": [b for b in background if b[1]], "selected": selected, "center": center}

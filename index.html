@@ -183,8 +183,12 @@ a.card{transition:box-shadow .2s}a.card:hover{box-shadow:0 10px 26px rgba(0,0,0,
 .post h1{font-size:36px;font-weight:700;line-height:1.35}
 .post small{display:block;margin:10px 0 34px;font-size:15px;color:var(--sub)}
 .post img{width:100%;border-radius:12px}
-.center{margin-top:22px;padding:22px 26px;border-radius:11px;background:var(--fill)}
-.center p{margin-top:8px;max-width:62em;font-size:15.5px;line-height:1.7;white-space:pre-line}
+.center{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 54px;align-items:start}
+.center p{white-space:pre-line}
+.center .go{display:grid;gap:18px}
+.center .go img{width:300px;height:auto}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 38px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.65}
+.facts b{display:block;margin-bottom:4px;color:var(--ac);font-weight:700}
 .job{margin-top:22px;max-width:62em;line-height:1.75;white-space:pre-line}
 .draft{display:inline-block;padding:0 10px;border:1px solid var(--ac);border-radius:4px;color:var(--ac);font-size:13px;line-height:22px;vertical-align:middle}
 .copy{display:grid;grid-template-columns:minmax(0,420px) 170px;gap:12px;align-items:center;margin-top:20px}
@@ -233,7 +237,7 @@ footer .aff{display:inline-block;margin-top:14px}
  .sub{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}.sub>div:first-child{padding:24px 18px}.sub>img{height:130px}
  .sec,.big{font-size:25px}.post h1{font-size:26px}.post{padding-top:44px}.crumb{margin-bottom:36px}
  .mem article{grid-template-columns:104px minmax(0,1fr);gap:18px}.mem img{width:104px;height:134px}.mem h3{margin-top:0}
- .pi{grid-template-columns:minmax(0,1fr);gap:20px}.half{max-width:none}
+ .pi{grid-template-columns:minmax(0,1fr);gap:20px}.half{max-width:none}.center{grid-template-columns:minmax(0,1fr);gap:20px}.facts{margin-top:4px}.center .go{max-width:300px}.center .go img{width:100%}
  .pub{grid-template-columns:minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line)}.pub .ph{display:none}
  .row{grid-template-columns:minmax(0,1fr);gap:2px;font-size:16px;padding:16px 0}
  .six{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -316,7 +320,7 @@ const start=d=>{
    const mini=x=>`<div class="frame mini"><h3>${esc(x.Title)}</h3>${pic(x.Figure,'research_figure')}<div class="pair"><div><b>Main research</b>${esc(x.Main)}</div><div><b>Key technologies</b>${esc(x.Key)}</div></div></div>`;
    const empty={Title:'세부 주제 제목',Main:'내용 필요',Key:'내용 필요'};
    const part=(t,i)=>{const own=d.details.filter(x=>x.Topic===t.Title);return `<div class="grp">${sec(`${i+1}. ${t.Title}`)}${frame(t.Text,t.Description.split('\n').filter(Boolean).map(p=>['p',p]))}<div class="duo">${(own.length?own:[empty,empty]).map(mini).join('')}</div></div>`};
-   return `<div class="grp">${sec('Research')}<div class="tri">${H.topics.map(t=>`<div><img src="${esc(t.Image)}" alt=""><b>${esc(t.Title)}</b></div>`).join('')}</div></div><div class="grp">${sec('Background')}${frame(P.intro,P.background)}</div>${H.topics.map(part).join('')}${P.selected.length?`<div class="grp">${sec('Selected Work')}<div class="list">${P.selected.map(block).join('')}</div></div>`:''}${center?`<div class="grp">${sec('Affiliated Center')}<div class="center"><a class="link" href="${url(center.link)}">${esc(center.name)}</a>${center.text?`<p>${esc(center.text)}</p>`:''}</div></div>`:''}`},
+   return `<div class="grp">${sec('Research')}<div class="tri">${H.topics.map(t=>`<div><img src="${esc(t.Image)}" alt=""><b>${esc(t.Title)}</b></div>`).join('')}</div></div><div class="grp">${sec('Background')}${frame(P.intro,P.background)}</div>${H.topics.map(part).join('')}${P.selected.length?`<div class="grp">${sec('Selected Work')}<div class="list">${P.selected.map(block).join('')}</div></div>`:''}${center?`<div class="grp">${sec('Affiliated Center')}<div class="frame center"><div><h3>${esc(center.name)}</h3>${center.text?`<p>${esc(center.text)}</p>`:''}</div><div class="go">${/myokine/i.test(center.name)?'<img src="img/center_logo_color.png" alt="" width="320" height="40">':''}${url(center.link)?`<a class="btn" href="${url(center.link)}">Visit the center website</a>`:''}</div>${(center.facts||[]).length?`<div class="facts">${center.facts.map(([k,v])=>`<div>${k?`<b>${esc(k)}</b>`:''}${esc(v)}</div>`).join('')}</div>`:''}</div></div>`:''}`},
   'Publications':P=>{const y=[...groups(d.publications,'Year')],pick=d.publications.filter(p=>p.Selected);
    return `<a class="btn half" href="${url(P.body[0][2])}">${esc(P.body[0][1])}</a>`+(pick.length?`<div class="grp">${sec('Selected Publications')}<div class="pick">${pick.map(pubCard).join('')}</div></div>`:'')+`<div class="grp">${sec('Publications by Year')}<div class="years"><button type="button" class="on" aria-pressed="true">All</button>${y.map(([k])=>`<button type="button" aria-pressed="false">${esc(k)}</button>`).join('')}</div></div>`+y.map(([k,a])=>`<div class="grp year" data-y="${esc(k)}"><h2 class="big">${esc(k)}</h2>${a.map(p=>`<article class="pub">${pic(p.Figure,'paper_figure')}<div><h3>${p.Order}. ${esc(p.Title)}</h3><p>${pi(p.Authors)}</p><p class="j"><i>${esc(p.Journal)}</i> ${esc(p.Citation)}${p.Type&&p.Type!=='Article'?` (${esc(p.Type)})`:''}${url(p.Link)?` <a class="link" href="${url(p.Link)}">Link</a>`:''}</p></div></article>`).join('')}</div>`).join('')},
   'Patents':()=>[...groups(d.patents,'Year')].map(([y,a])=>block(['h2',y])+a.map(p=>block(['patent',p.Title,p.Inventors,p.Number])).join('')).join(''),
