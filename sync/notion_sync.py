@@ -286,6 +286,7 @@ def parse_research(blocks, photo):
                   for b in section(parts, "Background")]
     selected = [["li", styled(b), next(iter(links(b)), "")] for b in section(parts, "Selected Work") if is_bullet(b)]
     # 소속 센터: 링크가 걸린 첫 줄이 이름, 글이 설명, "제목: 내용" 목록이 아래의 칸이 된다.
+    # 문단 안의 줄 바꿈(Shift+Enter)은 사이트에서도 그 자리에서 줄이 바뀐다.
     # 소제목 아래를 비우면 사이트에서 빠진다
     part = section(parts, "Affiliated Center")
     head = next((b for b in part if b["type"] == "paragraph" and links(b)), None)
@@ -293,7 +294,7 @@ def parse_research(blocks, photo):
     if head:
         facts = [text(b).partition(":") for b in part if is_bullet(b)]
         center = {"name": text(head), "link": links(head)[0],
-                  "text": "\n".join(text(b) for b in part if b["type"] == "paragraph" and b is not head),
+                  "text": "\n\n".join(text(b) for b in part if b["type"] == "paragraph" and b is not head),
                   "facts": [[k.strip(), v.strip()] if v.strip() else ["", (k + colon).strip()] for k, colon, v in facts]}
     if not intro or not background:
         raise PartError("소개 문장 또는 Background 내용이 없습니다")
